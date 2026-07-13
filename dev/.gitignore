@@ -28,4 +28,5 @@ env/
 
 # Логи
 dev/logs/*.log
+dev/logs/app.log
 !dev/logs/.gitkeep

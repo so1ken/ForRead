@@ -1,4 +1,6 @@
 import os
+from typing import Tuple, Optional
+
 from PyQt6.QtWidgets import (
     QMainWindow, QWidget, QHBoxLayout, QVBoxLayout, 
     QFrame, QLabel, QPushButton, QGridLayout, 
@@ -6,7 +8,7 @@ from PyQt6.QtWidgets import (
     QSizeGrip
 )
 from PyQt6.QtCore import Qt, QRectF, QSize
-from PyQt6.QtGui import QColor, QPixmap, QPainter, QPainterPath, QIcon
+from PyQt6.QtGui import QColor, QPixmap, QPainter, QPainterPath, QIcon, QFont
 
 from ui.widgets.book_card import BookCard
 from ui.widgets.add_book_widget import AddBookWidget
@@ -17,34 +19,93 @@ from ui.widgets.edit_book_widget import EditBookWidget
 
 from controllers.book_controller import BookController
 from database.connection import get_connection
+from utils.logger import get_logger
+
+logger = get_logger(__name__)
+
+# Константы
+DEFAULT_WINDOW_SIZE = (1200, 750)
+MIN_WINDOW_SIZE = (800, 600)
+SIDEBAR_WIDTH = 70
+SIDEBAR_MARGIN = 10
+SIDEBAR_SPACING = 15
+AVATAR_SIZE = 50
+AVATAR_FONT_SIZE = 20
+SETTINGS_BUTTON_SIZE = 50
+SETTINGS_BUTTON_FONT = 24
+
+PAGE_MARGIN_X = 40
+PAGE_MARGIN_TOP = 30
+PAGE_MARGIN_BOTTOM = 20
+PAGE_SPACING = 20
+
+TITLE_FONT_SIZE = 32
+SCROLL_BAR_WIDTH = 8
+SCROLL_HANDLE_MIN_HEIGHT = 30
+GRID_SPACING = 25
+MAX_GRID_COLS = 4
+
+BUTTON_HEIGHT = 50
+ADD_BUTTON_WIDTH = 220
+EDIT_BUTTON_WIDTH = 200
+BUTTON_FONT_SIZE = 16
+
+TRACKER_MARGIN_X = 25
+TRACKER_MARGIN_Y = 15
+TRACKER_SPACING = 10
+TRACKER_LABEL_FONT = 14
+PROGRESS_BAR_HEIGHT = 14
+PROGRESS_TEXT_FONT = 14
+DEFAULT_DAILY_GOAL = 20
+DEFAULT_USER_NAME = "Читатель"
+
+SIZE_GRIP_SIZE = 15
+
 
 class MainWindow(QMainWindow):
+    """
+    Главное окно приложения ForRead.
+    Управляет навигацией между страницами и отображением библиотеки.
+    """
+    
     def __init__(self):
         super().__init__()
         self.setWindowTitle("ForRead")
-        self.default_size = QSize(1200, 750)
+        self.default_size = QSize(*DEFAULT_WINDOW_SIZE)
         self.resize(self.default_size)
-        self.setMinimumSize(800, 600)
+        self.setMinimumSize(*MIN_WINDOW_SIZE)
+        
         self.controller = BookController()
+        self.daily_goal: int = DEFAULT_DAILY_GOAL
+        
+        # Виджеты, которые могут пересоздаваться
+        self.reading_widget: Optional[ReadingWidget] = None
+        self.edit_library_widget: Optional[EditLibraryWidget] = None
+        self.edit_book_widget: Optional[EditBookWidget] = None
+        
+        self._setup_window_icon()
+        self.setup_ui()
+        self.load_books()
+        
+        logger.info("MainWindow инициализирован")
 
+    def _setup_window_icon(self) -> None:
+        """Устанавливает иконку окна приложения."""
         base_dir = os.path.dirname(os.path.abspath(__file__))
         icon_path = os.path.join(base_dir, "assets", "icon.png")
 
         if os.path.exists(icon_path):
             icon = QIcon(icon_path)
             if icon.isNull():
-                print(f"Иконка не загрузилась: {icon_path}")
+                logger.error("Иконка загрузилась как null: %s", icon_path)
             else:
-                print(f"Иконка загружена: {icon_path}")
-                self.setWindowIcon(QIcon(icon_path))
+                self.setWindowIcon(icon)
+                logger.info("Иконка окна установлена: %s", icon_path)
         else:
-            print(f"Файл иконки не найден: {icon_path}")
-            
-        self.setup_ui()
-        self.load_books()
-        
+            logger.warning("Файл иконки не найден: %s", icon_path)
 
-    def setup_ui(self):
+    def setup_ui(self) -> None:
+        """Настраивает основной интерфейс окна."""
         central_widget = QWidget()
         central_widget.setObjectName("CentralWidget")
         self.setCentralWidget(central_widget)
@@ -53,20 +114,20 @@ class MainWindow(QMainWindow):
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(0)
 
-        # 2. Основная часть (Сайдбар + Контент)
+        # Основная часть (Сайдбар + Контент)
         content_widget = QWidget()
         content_widget.setObjectName("ContentWidget")
         content_layout = QHBoxLayout(content_widget)
         content_layout.setContentsMargins(0, 0, 0, 0)
         content_layout.setSpacing(0)
 
-        sidebar = self.create_sidebar()
+        sidebar = self._create_sidebar()
         content_layout.addWidget(sidebar)
 
         self.main_stack = QStackedWidget()
         self.main_stack.setObjectName("MainStack")
         
-        library_page = self.create_library_page()
+        library_page = self._create_library_page()
         self.main_stack.addWidget(library_page)
         
         self.add_book_widget = AddBookWidget(self.controller)
@@ -81,64 +142,114 @@ class MainWindow(QMainWindow):
         content_layout.addWidget(self.main_stack, 1)
         main_layout.addWidget(content_widget, 1)
 
-        # 3. Нативный инструмент изменения размера (в правом нижнем углу)
+        # Нативный инструмент изменения размера (в правом нижнем углу)
         self.size_grip = QSizeGrip(self)
-        self.size_grip.setFixedSize(15, 15)
+        self.size_grip.setFixedSize(SIZE_GRIP_SIZE, SIZE_GRIP_SIZE)
         self.size_grip.setStyleSheet("background-color: transparent;")
 
-    def resizeEvent(self, event):
+    def resizeEvent(self, event) -> None:
+        """Перемещает SizeGrip в правый нижний угол при ресайзе."""
         super().resizeEvent(event)
-        # Динамически перемещаем SizeGrip в нижний правый угол при ресайзе
-        self.size_grip.move(self.width() - 15, self.height() - 15)
+        self.size_grip.move(
+            self.width() - SIZE_GRIP_SIZE, 
+            self.height() - SIZE_GRIP_SIZE
+        )
 
-    def create_sidebar(self):
+    def _create_sidebar(self) -> QFrame:
+        """Создаёт боковую панель с аватаром и настройками."""
         sidebar = QFrame()
         sidebar.setObjectName("Sidebar")
-        sidebar.setFixedWidth(70)
+        sidebar.setFixedWidth(SIDEBAR_WIDTH)
+        
         sidebar_layout = QVBoxLayout(sidebar)
-        sidebar_layout.setContentsMargins(10, 20, 10, 20)
-        sidebar_layout.setSpacing(15)
+        sidebar_layout.setContentsMargins(
+            SIDEBAR_MARGIN, SIDEBAR_MARGIN, 
+            SIDEBAR_MARGIN, SIDEBAR_MARGIN
+        )
+        sidebar_layout.setSpacing(SIDEBAR_SPACING)
 
+        # Загружаем данные пользователя
         user_name, daily_goal = self.get_user_data()
         self.daily_goal = daily_goal
 
+        # Кнопка профиля с аватаром
+        profile_btn = self._create_profile_button(user_name)
+        sidebar_layout.addWidget(profile_btn, alignment=Qt.AlignmentFlag.AlignCenter)
+        
+        sidebar_layout.addStretch()
+
+        # Кнопка настроек
+        btn_settings = self._create_settings_button()
+        sidebar_layout.addWidget(btn_settings, alignment=Qt.AlignmentFlag.AlignCenter)
+        
+        return sidebar
+
+    def _create_profile_button(self, user_name: str) -> QPushButton:
+        """
+        Создаёт кнопку профиля с аватаром (первая буква имени).
+        
+        Args:
+            user_name: Имя пользователя
+            
+        Returns:
+            QPushButton с иконкой-аватаром
+        """
         first_letter = user_name[0].upper() if user_name else "?"
+        
         profile_btn = QPushButton()
-        profile_btn.setFixedSize(50, 50)
+        profile_btn.setFixedSize(AVATAR_SIZE, AVATAR_SIZE)
         profile_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         
-        avatar = QPixmap(50, 50)
-        avatar.fill(Qt.GlobalColor.transparent)
-        painter = QPainter(avatar)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        
-        path = QPainterPath()
-        path.addEllipse(QRectF(0, 0, 50, 50))
-        painter.setClipPath(path)
-        painter.fillRect(0, 0, 50, 50, QColor("#4A9EFF"))
-        painter.end()
-        
-        from PyQt6.QtGui import QFont
-        painter = QPainter(avatar)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setPen(QColor("#FFFFFF"))
-        font = QFont("Segoe UI", 20, QFont.Weight.Bold)
-        painter.setFont(font)
-        painter.drawText(avatar.rect(), Qt.AlignmentFlag.AlignCenter, first_letter)
-        painter.end()
+        # Рисуем круглый аватар
+        avatar = self._draw_avatar(first_letter)
         
         profile_btn.setStyleSheet("""
             QPushButton { border: none; border-radius: 25px; }
             QPushButton:hover { background-color: rgba(255, 255, 255, 0.1); }
         """)
         profile_btn.setIcon(QIcon(avatar))
-        profile_btn.setIconSize(QSize(50, 50))
+        profile_btn.setIconSize(QSize(AVATAR_SIZE, AVATAR_SIZE))
         
-        sidebar_layout.addWidget(profile_btn, alignment=Qt.AlignmentFlag.AlignCenter)
-        sidebar_layout.addStretch()
+        return profile_btn
 
+    def _draw_avatar(self, letter: str) -> QPixmap:
+        """
+        Рисует круглый аватар с буквой.
+        
+        Args:
+            letter: Буква для отображения
+            
+        Returns:
+            QPixmap с нарисованным аватаром
+        """
+        avatar = QPixmap(AVATAR_SIZE, AVATAR_SIZE)
+        avatar.fill(Qt.GlobalColor.transparent)
+        
+        # Фон
+        painter = QPainter(avatar)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        
+        path = QPainterPath()
+        path.addEllipse(QRectF(0, 0, AVATAR_SIZE, AVATAR_SIZE))
+        painter.setClipPath(path)
+        painter.fillRect(0, 0, AVATAR_SIZE, AVATAR_SIZE, QColor("#4A9EFF"))
+        painter.end()
+        
+        # Буква
+        painter = QPainter(avatar)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(QColor("#FFFFFF"))
+        font = QFont("Segoe UI", AVATAR_FONT_SIZE, QFont.Weight.Bold)
+        painter.setFont(font)
+        painter.drawText(avatar.rect(), Qt.AlignmentFlag.AlignCenter, letter)
+        painter.end()
+        
+        return avatar
+
+    def _create_settings_button(self) -> QPushButton:
+        """Создаёт кнопку настроек."""
         btn_settings = QPushButton()
-        btn_settings.setFixedSize(50, 50)
+        btn_settings.setFixedSize(SETTINGS_BUTTON_SIZE, SETTINGS_BUTTON_SIZE)
         btn_settings.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_settings.setStyleSheet("""
             QPushButton { border: none; border-radius: 25px; font-size: 24px; }
@@ -147,116 +258,225 @@ class MainWindow(QMainWindow):
         btn_settings.setText("⚙")
         btn_settings.clicked.connect(self.go_to_settings)
         
-        sidebar_layout.addWidget(btn_settings, alignment=Qt.AlignmentFlag.AlignCenter)
-        return sidebar
+        return btn_settings
 
-    def create_library_page(self):
+    def _create_library_page(self) -> QWidget:
+        """Создаёт страницу библиотеки с книгами."""
         page = QWidget()
         page.setObjectName("LibraryPage")
+        
         layout = QVBoxLayout(page)
-        layout.setContentsMargins(40, 30, 40, 20)
-        layout.setSpacing(20)
+        layout.setContentsMargins(
+            PAGE_MARGIN_X, PAGE_MARGIN_TOP, 
+            PAGE_MARGIN_X, PAGE_MARGIN_BOTTOM
+        )
+        layout.setSpacing(PAGE_SPACING)
 
-        title_lbl = QLabel("Мои книги")
-        title_lbl.setStyleSheet("""
-            font-size: 32px; font-weight: bold; color: #FFFFFF;
-            background-color: transparent; border: none;
-        """)
+        # Заголовок
+        title_lbl = self._create_page_title("Мои книги")
         layout.addWidget(title_lbl)
 
+        # Скролл с книгами
+        scroll = self._create_book_scroll()
+        layout.addWidget(scroll)
+
+        # Нижняя панель с кнопками и трекером
+        bottom_panel = self._create_bottom_panel()
+        layout.addWidget(bottom_panel)
+        
+        return page
+
+    def _create_page_title(self, text: str) -> QLabel:
+        """Создаёт заголовок страницы."""
+        title_lbl = QLabel(text)
+        title_lbl.setStyleSheet(f"""
+            font-size: {TITLE_FONT_SIZE}px; 
+            font-weight: bold; 
+            color: #FFFFFF;
+            background-color: transparent; 
+            border: none;
+        """)
+        return title_lbl
+
+    def _create_book_scroll(self) -> QScrollArea:
+        """Создаёт область прокрутки с сеткой книг."""
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        scroll.setStyleSheet("""
-            QScrollArea { border: none; background-color: transparent; }
-            QScrollBar:vertical { background: #2A2A2A; width: 8px; border-radius: 4px; }
-            QScrollBar::handle:vertical { background: #4A4A4A; border-radius: 4px; min-height: 30px; }
+        scroll.setStyleSheet(f"""
+            QScrollArea {{ border: none; background-color: transparent; }}
+            QScrollBar:vertical {{ 
+                background: #2A2A2A; 
+                width: {SCROLL_BAR_WIDTH}px; 
+                border-radius: 4px; 
+            }}
+            QScrollBar::handle:vertical {{ 
+                background: #4A4A4A; 
+                border-radius: 4px; 
+                min-height: {SCROLL_HANDLE_MIN_HEIGHT}px; 
+            }}
         """)
         
         scroll_content = QWidget()
         scroll_content.setStyleSheet("background-color: transparent;")
+        
         self.grid_layout = QGridLayout(scroll_content)
-        self.grid_layout.setSpacing(25)
-        self.grid_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+        self.grid_layout.setSpacing(GRID_SPACING)
+        self.grid_layout.setAlignment(
+            Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft
+        )
+        
         scroll.setWidget(scroll_content)
-        layout.addWidget(scroll)
+        
+        return scroll
 
+    def _create_bottom_panel(self) -> QWidget:
+        """Создаёт нижнюю панель с кнопками и трекером прогресса."""
         bottom_panel = QWidget()
         bottom_panel.setStyleSheet("background-color: transparent;")
+        
         bottom_layout = QHBoxLayout(bottom_panel)
         bottom_layout.setContentsMargins(0, 15, 0, 15)
         bottom_layout.setSpacing(20)
 
-        btn_add = QPushButton("+ Добавить книгу")
-        btn_add.setStyleSheet("""
-            QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #4A9EFF, stop:1 #00D4FF);
-                border: none; border-radius: 25px; font-size: 16px; font-weight: bold; color: #FFFFFF; padding: 0 30px;
-            }
-            QPushButton:hover { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #5AAAFF, stop:1 #10E4FF); }
-        """)
-        btn_add.setFixedHeight(50)
-        btn_add.setFixedWidth(220)
+        # Кнопка добавления книги
+        btn_add = self._create_action_button(
+            "+ Добавить книгу", 
+            "#4A9EFF", "#00D4FF",
+            "#5AAAFF", "#10E4FF"
+        )
+        btn_add.setFixedWidth(ADD_BUTTON_WIDTH)
         btn_add.clicked.connect(self.go_to_add_book)
         bottom_layout.addWidget(btn_add)
 
-        btn_edit = QPushButton("Редактировать")
-        btn_edit.setStyleSheet("""
-            QPushButton {
-                background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #9C27B0, stop:1 #BA68C8);
-                border: none; border-radius: 25px; font-size: 16px; font-weight: bold; color: #FFFFFF; padding: 0 30px;
-            }
-            QPushButton:hover { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #AB47BC, stop:1 #CA88D8); }
-        """)
-        btn_edit.setFixedHeight(50)
-        btn_edit.setFixedWidth(200)
+        # Кнопка редактирования
+        btn_edit = self._create_action_button(
+            "Редактировать",
+            "#9C27B0", "#BA68C8",
+            "#AB47BC", "#CA88D8"
+        )
+        btn_edit.setFixedWidth(EDIT_BUTTON_WIDTH)
         btn_edit.clicked.connect(self.go_to_edit_library)
         bottom_layout.addWidget(btn_edit)
 
+        # Трекер прогресса
+        tracker_frame = self._create_tracker_frame()
+        bottom_layout.addWidget(tracker_frame)
+        
+        bottom_layout.addStretch()
+        
+        return bottom_panel
+
+    def _create_action_button(
+        self, text: str, 
+        color1_start: str, color1_end: str,
+        color2_start: str, color2_end: str
+    ) -> QPushButton:
+        """
+        Создаёт кнопку действия с градиентом.
+        
+        Args:
+            text: Текст кнопки
+            color1_start, color1_end: Цвета градиента в обычном состоянии
+            color2_start, color2_end: Цвета градиента при наведении
+            
+        Returns:
+            Настроенный QPushButton
+        """
+        btn = QPushButton(text)
+        btn.setStyleSheet(f"""
+            QPushButton {{
+                background: qlineargradient(x1:0, y1:0, x2:1, y2:0, 
+                    stop:0 {color1_start}, stop:1 {color1_end});
+                border: none; 
+                border-radius: 25px; 
+                font-size: {BUTTON_FONT_SIZE}px; 
+                font-weight: bold; 
+                color: #FFFFFF; 
+                padding: 0 30px;
+            }}
+            QPushButton:hover {{ 
+                background: qlineargradient(x1:0, y1:0, x2:1, y2:0, 
+                    stop:0 {color2_start}, stop:1 {color2_end}); 
+            }}
+        """)
+        btn.setFixedHeight(BUTTON_HEIGHT)
+        return btn
+
+    def _create_tracker_frame(self) -> QFrame:
+        """Создаёт фрейм с трекером дневного прогресса."""
         tracker_frame = QFrame()
         tracker_frame.setObjectName("TrackerFrame")
+        
         tracker_layout = QVBoxLayout(tracker_frame)
-        tracker_layout.setContentsMargins(25, 15, 25, 15)
-        tracker_layout.setSpacing(10)
+        tracker_layout.setContentsMargins(
+            TRACKER_MARGIN_X, TRACKER_MARGIN_Y,
+            TRACKER_MARGIN_X, TRACKER_MARGIN_Y
+        )
+        tracker_layout.setSpacing(TRACKER_SPACING)
         
         tracker_label = QLabel("Сегодняшний прогресс")
-        tracker_label.setStyleSheet("font-size: 14px; font-weight: bold; color: #AAAAAA; border: none;")
+        tracker_label.setStyleSheet(
+            f"font-size: {TRACKER_LABEL_FONT}px; "
+            f"font-weight: bold; "
+            f"color: #AAAAAA; "
+            f"border: none;"
+        )
         tracker_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
         self.progress_bar = QProgressBar()
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
         self.progress_bar.setTextVisible(False)
-        self.progress_bar.setFixedHeight(14)
+        self.progress_bar.setFixedHeight(PROGRESS_BAR_HEIGHT)
         
         self.progress_text = QLabel("0 / 0 страниц (0%)")
-        self.progress_text.setStyleSheet("font-size: 14px; color: #4A9EFF; font-weight: bold; border: none;")
+        self.progress_text.setStyleSheet(
+            f"font-size: {PROGRESS_TEXT_FONT}px; "
+            f"color: #4A9EFF; "
+            f"font-weight: bold; "
+            f"border: none;"
+        )
         self.progress_text.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
         tracker_layout.addWidget(tracker_label)
         tracker_layout.addWidget(self.progress_bar)
         tracker_layout.addWidget(self.progress_text)
         
-        bottom_layout.addWidget(tracker_frame)
-        bottom_layout.addStretch()
-        layout.addWidget(bottom_panel)
-        return page
+        return tracker_frame
 
-    # --- НАВИГАЦИЯ И УПРАВЛЕНИЕ ПАМЯТЬЮ ---
-    def go_to_add_book(self):
+    # --- НАВИГАЦИЯ ---
+    
+    def go_to_add_book(self) -> None:
+        """Переход на страницу добавления книги."""
+        logger.debug("Переход на страницу добавления книги")
         self.main_stack.setCurrentIndex(1)
 
-    def go_to_library(self):
+    def go_to_library(self) -> None:
+        """Переход на главную страницу библиотеки."""
+        logger.debug("Переход на страницу библиотеки")
         self.main_stack.setCurrentIndex(0)
         self.load_books()
 
-    def go_to_settings(self):
+    def go_to_settings(self) -> None:
+        """Переход на страницу настроек."""
+        logger.debug("Переход на страницу настроек")
         self.main_stack.setCurrentIndex(2)
 
-    def go_to_reading(self, book):
-        if hasattr(self, 'reading_widget') and self.reading_widget is not None:
+    def go_to_reading(self, book) -> None:
+        """
+        Переход на страницу чтения книги.
+        
+        Args:
+            book: Объект Book для чтения
+        """
+        logger.info("Переход к чтению книги: %s", book.title)
+        
+        # Удаляем старый виджет чтения если есть
+        if self.reading_widget is not None:
             self.main_stack.removeWidget(self.reading_widget)
             self.reading_widget.deleteLater()
+            self.reading_widget = None
 
         self.reading_widget = ReadingWidget(book, self.controller)
         self.reading_widget.back_signal.connect(self.go_to_library)
@@ -264,10 +484,15 @@ class MainWindow(QMainWindow):
         self.main_stack.addWidget(self.reading_widget)
         self.main_stack.setCurrentWidget(self.reading_widget)
 
-    def go_to_edit_library(self):
-        if hasattr(self, 'edit_library_widget') and self.edit_library_widget is not None:
+    def go_to_edit_library(self) -> None:
+        """Переход на страницу редактирования библиотеки."""
+        logger.debug("Переход на страницу редактирования библиотеки")
+        
+        # Удаляем старый виджет если есть
+        if self.edit_library_widget is not None:
             self.main_stack.removeWidget(self.edit_library_widget)
             self.edit_library_widget.deleteLater()
+            self.edit_library_widget = None
 
         self.edit_library_widget = EditLibraryWidget(self.controller)
         self.edit_library_widget.back_signal.connect(self.go_to_library)
@@ -277,15 +502,27 @@ class MainWindow(QMainWindow):
         self.main_stack.addWidget(self.edit_library_widget)
         self.main_stack.setCurrentWidget(self.edit_library_widget)
 
-    def open_edit_book_widget(self, book):
-        if hasattr(self, 'edit_book_widget') and self.edit_book_widget is not None:
+    def open_edit_book_widget(self, book) -> None:
+        """
+        Открывает виджет редактирования конкретной книги.
+        
+        Args:
+            book: Объект Book для редактирования
+        """
+        logger.info("Открытие редактирования книги: %s", book.title)
+        
+        # Удаляем старый виджет если есть
+        if self.edit_book_widget is not None:
             self.main_stack.removeWidget(self.edit_book_widget)
             self.edit_book_widget.deleteLater()
+            self.edit_book_widget = None
             
         self.edit_book_widget = EditBookWidget(book, self.controller)
         
         def on_back_from_edit():
-            self.edit_library_widget.load_books()
+            """Возврат к списку редактирования с обновлением."""
+            if self.edit_library_widget is not None:
+                self.edit_library_widget.load_books()
             self.main_stack.setCurrentWidget(self.edit_library_widget)
             
         self.edit_book_widget.back_signal.connect(on_back_from_edit)
@@ -294,52 +531,107 @@ class MainWindow(QMainWindow):
         self.main_stack.addWidget(self.edit_book_widget)
         self.main_stack.setCurrentWidget(self.edit_book_widget)
 
-    # --- ДАННЫЕ И СИГНАЛЫ ---
-    def on_book_added(self):
+    # --- ОБРАБОТЧИКИ СИГНАЛОВ ---
+    
+    def on_book_added(self) -> None:
+        """Вызывается после добавления новой книги."""
+        logger.info("Книга добавлена, обновление списка")
         self.load_books()
         self.go_to_library()
 
-    def on_book_deleted(self):
+    def on_book_deleted(self) -> None:
+        """Вызывается после удаления книги."""
+        logger.info("Книга удалена, обновление списка")
         self.load_books()
 
-    def on_book_edited(self):
+    def on_book_edited(self) -> None:
+        """Вызывается после редактирования книги."""
+        logger.info("Книга отредактирована, обновление списка")
         self.load_books()
 
-    def on_progress_saved(self, pages_read):
+    def on_progress_saved(self, pages_read: int) -> None:
+        """
+        Вызывается после сохранения прогресса чтения.
+        
+        Args:
+            pages_read: Количество прочитанных страниц
+        """
+        logger.debug("Прогресс сохранён: +%d страниц", pages_read)
         self.update_tracker()
 
-    def get_user_data(self):
+    # --- ДАННЫЕ ---
+    
+    def get_user_data(self) -> Tuple[str, int]:
+        """
+        Получает данные профиля пользователя из БД.
+        
+        Returns:
+            Кортеж (имя, дневная_цель). 
+            Возвращает значения по умолчанию если профиль не найден.
+        """
         conn = get_connection()
         cursor = conn.cursor()
+        
         try:
             cursor.execute("SELECT name, daily_goal FROM user_profile LIMIT 1")
             row = cursor.fetchone()
-        except:
+        except Exception as e:
+            logger.error("Ошибка при получении данных пользователя: %s", e)
             row = None
-        conn.close()
+        finally:
+            conn.close()
+            
         if row:
             return row[0], row[1]
-        return "Читатель", 20
+        
+        logger.warning("Профиль пользователя не найден, используются значения по умолчанию")
+        return DEFAULT_USER_NAME, DEFAULT_DAILY_GOAL
 
-    def update_tracker(self):
+    def update_tracker(self) -> None:
+        """Обновляет отображение дневного прогресса чтения."""
         pages_read_today = self.controller.get_today_progress()
+        
+        # Защита от деления на ноль
+        if self.daily_goal <= 0:
+            logger.warning("daily_goal=%d, используется значение по умолчанию", self.daily_goal)
+            self.daily_goal = DEFAULT_DAILY_GOAL
+        
         percentage = min(int((pages_read_today / self.daily_goal) * 100), 100)
         
         self.progress_bar.setValue(percentage)
-        self.progress_text.setText(f"{pages_read_today} / {self.daily_goal} страниц ({percentage}%)")
+        self.progress_text.setText(
+            f"{pages_read_today} / {self.daily_goal} страниц ({percentage}%)"
+        )
         
+        # Меняем цвет прогресс-бара в зависимости от выполнения цели
         if percentage >= 100:
             self.progress_bar.setStyleSheet("""
                 QProgressBar { background-color: #2A2A2A; border-radius: 7px; }
-                QProgressBar::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #00C853, stop:1 #69F0AE); border-radius: 7px; }
+                QProgressBar::chunk { 
+                    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, 
+                        stop:0 #00C853, stop:1 #69F0AE); 
+                    border-radius: 7px; 
+                }
             """)
         else:
             self.progress_bar.setStyleSheet("""
                 QProgressBar { background-color: #2A2A2A; border-radius: 7px; }
-                QProgressBar::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #4A9EFF, stop:1 #00D4FF); border-radius: 7px; }
+                QProgressBar::chunk { 
+                    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, 
+                        stop:0 #4A9EFF, stop:1 #00D4FF); 
+                    border-radius: 7px; 
+                }
             """)
 
-    def load_books(self):
+    def load_books(self) -> None:
+        """Загружает и отображает список книг в сетке."""
+        logger.debug("Загрузка списка книг")
+        
+        # Очищаем текущую сетку
+        if not hasattr(self, 'grid_layout') or self.grid_layout is None:
+            logger.warning("grid_layout не инициализирован")
+            return
+            
         for i in reversed(range(self.grid_layout.count())):
             widget = self.grid_layout.itemAt(i).widget()
             if widget is not None:
@@ -347,15 +639,16 @@ class MainWindow(QMainWindow):
                 widget.deleteLater()
 
         books = self.controller.get_all_books()
+        logger.info("Загружено %d книг", len(books))
+        
         row, col = 0, 0
-        max_cols = 4
         
         for book in books:
             card = BookCard(book, self.controller)
             card.book_clicked.connect(self.go_to_reading)
             self.grid_layout.addWidget(card, row, col)
             col += 1
-            if col >= max_cols:
+            if col >= MAX_GRID_COLS:
                 col = 0
                 row += 1
         
