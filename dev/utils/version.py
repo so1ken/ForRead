@@ -3,7 +3,7 @@ import os
 from typing import Optional
 
 # Запасная версия, если Git вдруг недоступен
-FALLBACK_VERSION = "0.2.0-alpha"
+FALLBACK_VERSION = "0.2.2"
 
 def get_git_version() -> Optional[str]:
     """
