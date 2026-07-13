@@ -30,3 +30,7 @@ env/
 dev/logs/*.log
 dev/logs/app.log
 !dev/logs/.gitkeep
+
+# Тестовые файлы
+test.py
+*.test.py
