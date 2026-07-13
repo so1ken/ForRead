@@ -327,6 +327,11 @@ class BookController:
                     "UPDATE books SET review = ? WHERE id = ?",
                     (review, book_id)
                 )
+                updated_rows = cursor.rowcount
+            
+            if updated_rows == 0:
+                logger.warning("Книга не найдена для обновления отзыва: ID=%d", book_id)
+                return False
             
             logger.info("Отзыв обновлён для книги ID=%d", book_id)
             return True
