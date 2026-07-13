@@ -14,11 +14,13 @@ import ui.onboarding_window as ui_onboarding
 from database.connection import create_tables, get_connection
 from utils.logger import get_logger
 
+from utils.version import get_version
+
 logger = get_logger(__name__)
 
 # Константы
 APP_NAME = "ForRead"
-APP_VERSION = "0.1.2"
+APP_VERSION = get_version()
 DEFAULT_STYLE_PATH = "ui/styles.qss"
 ICON_PATH = "assets/icon.png"
 

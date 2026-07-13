@@ -6811,3 +6811,1646 @@
 2026-07-13 15:32:40 | INFO     | database.connection | Все таблицы успешно созданы/проверены
 2026-07-13 15:32:40 | DEBUG    | database.connection | Транзакция успешно завершена
 2026-07-13 15:32:40 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=120, title='Тестовая книга', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | ERROR    | controllers.book_controller | Валидация не пройдена: Название книги не может быть пустым
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | ERROR    | controllers.book_controller | Валидация не пройдена: Название книги не может быть пустым
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | ERROR    | controllers.book_controller | Валидация не пройдена: Количество страниц должно быть положительным
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | ERROR    | controllers.book_controller | Валидация не пройдена: Количество страниц должно быть положительным
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Обложка сохранена: test_cover.jpg -> data/covers/f28239c2-9722-4d6d-941b-a62dda2e6580.jpg
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=121, title='Книга с обложкой', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=122, title='Книга без обложки', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | ERROR    | controllers.book_controller | Файл обложки не найден: nonexistent.jpg
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=123, title='Книга', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=124, title='Старое название', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга обновлена: ID=124, title='Новое название'
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Книга найдена: ID=124, title='Новое название'
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Книга не найдена для обновления: ID=999
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=125, title='Книга', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | ERROR    | controllers.book_controller | Валидация не пройдена: Название книги не может быть пустым
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=126, title='Книга', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | ERROR    | controllers.book_controller | Валидация не пройдена: Количество страниц должно быть положительным
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=127, title='Книга', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Отзыв обновлён для книги ID=127
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Книга найдена: ID=127, title='Книга'
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Книга не найдена для обновления отзыва: ID=999
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=128, title='Книга', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Книга найдена: ID=128, title='Книга'
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Обложка сохранена: test_cover.jpg -> data/covers/dcc639d4-7f02-4e53-88c6-cb73818fcd0c.jpg
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Обложка книги ID=128 обновлена:  -> data/covers/dcc639d4-7f02-4e53-88c6-cb73818fcd0c.jpg
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Книга найдена: ID=128, title='Книга'
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Книга не найдена: ID=999
+2026-07-13 15:43:01 | ERROR    | controllers.book_controller | Книга не найдена: ID=999
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=129, title='Книга для удаления', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Книга найдена: ID=129, title='Книга для удаления'
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга удалена: ID=129, title='Книга для удаления'
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 0 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Книга не найдена: ID=999
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Попытка удалить несуществующую книгу: ID=999
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Обложка сохранена: test_cover.jpg -> data/covers/8a9dc78e-a41f-4a3a-bcde-c7cff39f5aa1.jpg
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=130, title='Книга', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Книга найдена: ID=130, title='Книга'
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Обложка удалена: data/covers/8a9dc78e-a41f-4a3a-bcde-c7cff39f5aa1.jpg
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга удалена: ID=130, title='Книга'
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Файл обложки не найден: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers\8a9dc78e-a41f-4a3a-bcde-c7cff39f5aa1.jpg
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 0 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=131, title='Книга 1', pages=100
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=132, title='Книга 2', pages=200
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=133, title='Книга 3', pages=300
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 3 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=134, title='Тестовая книга', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Книга найдена: ID=134, title='Тестовая книга'
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Книга не найдена: ID=999
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Общее количество книг: 0
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=135, title='Книга 1', pages=100
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=136, title='Книга 2', pages=200
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Общее количество книг: 2
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Всего прочитано страниц: 0
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=137, title='Книга 1', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Прогресс страниц в БД успешно обновлен для книги ID=137: 50 стр.
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Всего прочитано страниц: 50
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Прогресс за 2026-07-13: 0 страниц
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Создан прогресс за 2026-07-13: 10 страниц
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Прогресс за 2026-07-13: 10 страниц
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Создан прогресс за 2026-07-13: 10 страниц
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Прогресс обновлён: 2026-07-13: +5 страниц (всего: 15)
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Прогресс за 2026-07-13: 15 страниц
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Попытка добавить неположительное количество страниц: 0
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Попытка добавить неположительное количество страниц: -10
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Книга добавлена: ID=138, title='Книга', pages=100
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:01 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:01 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:01 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:01 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:01 | INFO     | controllers.book_controller | Прогресс страниц в БД успешно обновлен для книги ID=138: 50 стр.
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Книга найдена: ID=138, title='Книга'
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:02 | INFO     | controllers.book_controller | Книга добавлена: ID=139, title='Книга', pages=100
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:02 | INFO     | controllers.book_controller | Прогресс страниц в БД успешно обновлен для книги ID=139: 150 стр.
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | Книга найдена: ID=139, title='Книга'
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:02 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:02 | ERROR    | controllers.book_controller | Файл обложки не найден: nonexistent.jpg
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:02 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:43:02 | WARNING  | controllers.book_controller | Файл обложки не найден: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers\test.jpg
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | INFO     | database.connection | Начало создания таблиц...
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'books' создана/проверена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'user_profile' создана/проверена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'daily_progress' создана/проверена
+2026-07-13 15:43:02 | INFO     | database.connection | Все таблицы успешно созданы/проверены
+2026-07-13 15:43:02 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Информация о БД: {'path': 'C:\\Users\\kocie\\Desktop\\main\\ForRead\\dev\\database\\books.db', 'size_bytes': 24576, 'size_mb': 0.02, 'table_count': 4, 'exists': True}
+2026-07-13 15:43:02 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | INFO     | database.connection | Начало создания таблиц...
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'books' создана/проверена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'user_profile' создана/проверена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'daily_progress' создана/проверена
+2026-07-13 15:43:02 | INFO     | database.connection | Все таблицы успешно созданы/проверены
+2026-07-13 15:43:02 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:43:02 | INFO     | database.connection | Начало создания таблиц...
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'books' создана/проверена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'user_profile' создана/проверена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'daily_progress' создана/проверена
+2026-07-13 15:43:02 | INFO     | database.connection | Все таблицы успешно созданы/проверены
+2026-07-13 15:43:02 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:43:02 | INFO     | database.connection | Начало создания таблиц...
+2026-07-13 15:43:02 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:43:02 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'books' создана/проверена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'user_profile' создана/проверена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Таблица 'daily_progress' создана/проверена
+2026-07-13 15:43:02 | INFO     | database.connection | Все таблицы успешно созданы/проверены
+2026-07-13 15:43:02 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:43:02 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=140, title='Тестовая книга', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | ERROR    | controllers.book_controller | Валидация не пройдена: Название книги не может быть пустым
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | ERROR    | controllers.book_controller | Валидация не пройдена: Название книги не может быть пустым
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | ERROR    | controllers.book_controller | Валидация не пройдена: Количество страниц должно быть положительным
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | ERROR    | controllers.book_controller | Валидация не пройдена: Количество страниц должно быть положительным
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Обложка сохранена: test_cover.jpg -> data/covers/01962c01-0176-4d66-a6fb-e4200d034af0.jpg
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=141, title='Книга с обложкой', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=142, title='Книга без обложки', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | ERROR    | controllers.book_controller | Файл обложки не найден: nonexistent.jpg
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=143, title='Книга', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=144, title='Старое название', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга обновлена: ID=144, title='Новое название'
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Книга найдена: ID=144, title='Новое название'
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Книга не найдена для обновления: ID=999
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=145, title='Книга', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | ERROR    | controllers.book_controller | Валидация не пройдена: Название книги не может быть пустым
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=146, title='Книга', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | ERROR    | controllers.book_controller | Валидация не пройдена: Количество страниц должно быть положительным
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=147, title='Книга', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Отзыв обновлён для книги ID=147
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Книга найдена: ID=147, title='Книга'
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Книга не найдена для обновления отзыва: ID=999
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=148, title='Книга', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Книга найдена: ID=148, title='Книга'
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Обложка сохранена: test_cover.jpg -> data/covers/cfd3fbd0-fcb0-4a90-91e6-4cf7580f4f46.jpg
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Обложка книги ID=148 обновлена:  -> data/covers/cfd3fbd0-fcb0-4a90-91e6-4cf7580f4f46.jpg
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Книга найдена: ID=148, title='Книга'
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Книга не найдена: ID=999
+2026-07-13 15:45:23 | ERROR    | controllers.book_controller | Книга не найдена: ID=999
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=149, title='Книга для удаления', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Книга найдена: ID=149, title='Книга для удаления'
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга удалена: ID=149, title='Книга для удаления'
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 0 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Книга не найдена: ID=999
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Попытка удалить несуществующую книгу: ID=999
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Обложка сохранена: test_cover.jpg -> data/covers/77a30643-058e-4bc5-adc0-958062099167.jpg
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=150, title='Книга', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Книга найдена: ID=150, title='Книга'
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Обложка удалена: data/covers/77a30643-058e-4bc5-adc0-958062099167.jpg
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга удалена: ID=150, title='Книга'
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Файл обложки не найден: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers\77a30643-058e-4bc5-adc0-958062099167.jpg
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 0 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=151, title='Книга 1', pages=100
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=152, title='Книга 2', pages=200
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=153, title='Книга 3', pages=300
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 3 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=154, title='Тестовая книга', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Книга найдена: ID=154, title='Тестовая книга'
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Книга не найдена: ID=999
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Общее количество книг: 0
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=155, title='Книга 1', pages=100
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=156, title='Книга 2', pages=200
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Общее количество книг: 2
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Всего прочитано страниц: 0
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Книга добавлена: ID=157, title='Книга 1', pages=100
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Прогресс страниц в БД успешно обновлен для книги ID=157: 50 стр.
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Всего прочитано страниц: 50
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Прогресс за 2026-07-13: 0 страниц
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:23 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:23 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:23 | INFO     | controllers.book_controller | Создан прогресс за 2026-07-13: 10 страниц
+2026-07-13 15:45:23 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Прогресс за 2026-07-13: 10 страниц
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | INFO     | controllers.book_controller | Создан прогресс за 2026-07-13: 10 страниц
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | INFO     | controllers.book_controller | Прогресс обновлён: 2026-07-13: +5 страниц (всего: 15)
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Прогресс за 2026-07-13: 15 страниц
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | WARNING  | controllers.book_controller | Попытка добавить неположительное количество страниц: 0
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | WARNING  | controllers.book_controller | Попытка добавить неположительное количество страниц: -10
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | INFO     | controllers.book_controller | Книга добавлена: ID=158, title='Книга', pages=100
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | INFO     | controllers.book_controller | Прогресс страниц в БД успешно обновлен для книги ID=158: 50 стр.
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Книга найдена: ID=158, title='Книга'
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | INFO     | controllers.book_controller | Книга добавлена: ID=159, title='Книга', pages=100
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Загружено 1 книг
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | INFO     | controllers.book_controller | Прогресс страниц в БД успешно обновлен для книги ID=159: 150 стр.
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | Книга найдена: ID=159, title='Книга'
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | WARNING  | controllers.book_controller | Путь к обложке пустой
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | ERROR    | controllers.book_controller | Файл обложки не найден: nonexistent.jpg
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:45:24 | WARNING  | controllers.book_controller | Файл обложки не найден: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers\test.jpg
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | INFO     | database.connection | Начало создания таблиц...
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'books' создана/проверена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'user_profile' создана/проверена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'daily_progress' создана/проверена
+2026-07-13 15:45:24 | INFO     | database.connection | Все таблицы успешно созданы/проверены
+2026-07-13 15:45:24 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Информация о БД: {'path': 'C:\\Users\\kocie\\Desktop\\main\\ForRead\\dev\\database\\books.db', 'size_bytes': 24576, 'size_mb': 0.02, 'table_count': 4, 'exists': True}
+2026-07-13 15:45:24 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | INFO     | database.connection | Начало создания таблиц...
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'books' создана/проверена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'user_profile' создана/проверена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'daily_progress' создана/проверена
+2026-07-13 15:45:24 | INFO     | database.connection | Все таблицы успешно созданы/проверены
+2026-07-13 15:45:24 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:45:24 | INFO     | database.connection | Начало создания таблиц...
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'books' создана/проверена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'user_profile' создана/проверена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'daily_progress' создана/проверена
+2026-07-13 15:45:24 | INFO     | database.connection | Все таблицы успешно созданы/проверены
+2026-07-13 15:45:24 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:45:24 | INFO     | database.connection | Начало создания таблиц...
+2026-07-13 15:45:24 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:45:24 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'books' создана/проверена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'user_profile' создана/проверена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Таблица 'daily_progress' создана/проверена
+2026-07-13 15:45:24 | INFO     | database.connection | Все таблицы успешно созданы/проверены
+2026-07-13 15:45:24 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:45:24 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:49:31 | INFO     | __main__ | === Запуск приложения ForRead v0.2.0-alpha-dirty ===
+2026-07-13 15:49:31 | INFO     | database.connection | Начало создания таблиц...
+2026-07-13 15:49:31 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:49:31 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:49:31 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:49:31 | DEBUG    | database.connection | Таблица 'books' создана/проверена
+2026-07-13 15:49:31 | DEBUG    | database.connection | Таблица 'user_profile' создана/проверена
+2026-07-13 15:49:31 | DEBUG    | database.connection | Таблица 'daily_progress' создана/проверена
+2026-07-13 15:49:31 | INFO     | database.connection | Все таблицы успешно созданы/проверены
+2026-07-13 15:49:31 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:49:31 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:49:31 | INFO     | __main__ | База данных инициализирована
+2026-07-13 15:49:31 | WARNING  | __main__ | Файл иконки не найден: c:\Users\kocie\Desktop\main\ForRead\dev\assets/icon.png
+2026-07-13 15:49:31 | INFO     | __main__ | Стили загружены: c:\Users\kocie\Desktop\main\ForRead\dev\ui/styles.qss
+2026-07-13 15:49:31 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:49:31 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:49:31 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:49:31 | INFO     | __main__ | Проверка первого запуска: ДА (профилей: 0)
+2026-07-13 15:49:31 | INFO     | __main__ | Запуск онбординга...
+2026-07-13 15:49:32 | INFO     | ui.onboarding_window | OnboardingWindow инициализирован
+2026-07-13 15:50:00 | DEBUG    | ui.onboarding_window | Переход к шагу 2 из 3
+2026-07-13 15:50:02 | DEBUG    | ui.onboarding_window | Переход к шагу 3 из 3
+2026-07-13 15:50:07 | INFO     | ui.onboarding_window | Сохранение профиля: name='Илья', age=18, daily_goal=50
+2026-07-13 15:50:07 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:07 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:07 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:07 | INFO     | ui.onboarding_window | Профиль успешно сохранён
+2026-07-13 15:50:07 | INFO     | __main__ | Онбординг пройден успешно
+2026-07-13 15:50:07 | INFO     | __main__ | Запуск главного окна...
+2026-07-13 15:50:07 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:50:07 | INFO     | ui.main_window | Иконка окна установлена: c:\Users\kocie\Desktop\main\ForRead\dev\ui\assets\icon.png
+2026-07-13 15:50:07 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:07 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:07 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:07 | DEBUG    | ui.widgets.add_book_widget | UI AddBookWidget настроен
+2026-07-13 15:50:07 | DEBUG    | ui.widgets.add_book_widget | AddBookWidget инициализирован
+2026-07-13 15:50:07 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:07 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:07 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:07 | DEBUG    | ui.widgets.settings_widget | SettingsWidget инициализирован
+2026-07-13 15:50:07 | DEBUG    | ui.main_window | Загрузка списка книг
+2026-07-13 15:50:07 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:07 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:07 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:07 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:50:07 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:50:07 | DEBUG    | controllers.book_controller | Загружено 0 книг
+2026-07-13 15:50:07 | INFO     | ui.main_window | Загружено 0 книг
+2026-07-13 15:50:07 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:07 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:07 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:07 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:50:07 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:50:07 | DEBUG    | controllers.book_controller | Прогресс за 2026-07-13: 0 страниц
+2026-07-13 15:50:07 | INFO     | ui.main_window | MainWindow инициализирован
+2026-07-13 15:50:07 | INFO     | __main__ | Приложение запущено
+2026-07-13 15:50:13 | DEBUG    | ui.main_window | Переход на страницу настроек
+2026-07-13 15:50:16 | INFO     | __main__ | === Запуск приложения ForRead v0.2.0-alpha-dirty ===
+2026-07-13 15:50:16 | INFO     | database.connection | Начало создания таблиц...
+2026-07-13 15:50:16 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:16 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:16 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:16 | DEBUG    | database.connection | Таблица 'books' создана/проверена
+2026-07-13 15:50:16 | DEBUG    | database.connection | Таблица 'user_profile' создана/проверена
+2026-07-13 15:50:16 | DEBUG    | database.connection | Таблица 'daily_progress' создана/проверена
+2026-07-13 15:50:16 | INFO     | database.connection | Все таблицы успешно созданы/проверены
+2026-07-13 15:50:16 | DEBUG    | database.connection | Транзакция успешно завершена
+2026-07-13 15:50:16 | DEBUG    | database.connection | Соединение с БД закрыто
+2026-07-13 15:50:16 | INFO     | __main__ | База данных инициализирована
+2026-07-13 15:50:16 | WARNING  | __main__ | Файл иконки не найден: c:\Users\kocie\Desktop\main\ForRead\dev\assets/icon.png
+2026-07-13 15:50:16 | INFO     | __main__ | Стили загружены: c:\Users\kocie\Desktop\main\ForRead\dev\ui/styles.qss
+2026-07-13 15:50:16 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:16 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:16 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:16 | INFO     | __main__ | Проверка первого запуска: НЕТ (профилей: 1)
+2026-07-13 15:50:16 | INFO     | __main__ | Запуск главного окна...
+2026-07-13 15:50:16 | DEBUG    | controllers.book_controller | BookController инициализирован. Папка обложек: C:\Users\kocie\Desktop\main\ForRead\dev\data\covers
+2026-07-13 15:50:16 | INFO     | ui.main_window | Иконка окна установлена: c:\Users\kocie\Desktop\main\ForRead\dev\ui\assets\icon.png
+2026-07-13 15:50:16 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:16 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:16 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:16 | DEBUG    | ui.widgets.add_book_widget | UI AddBookWidget настроен
+2026-07-13 15:50:16 | DEBUG    | ui.widgets.add_book_widget | AddBookWidget инициализирован
+2026-07-13 15:50:16 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:16 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:16 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:16 | DEBUG    | ui.widgets.settings_widget | SettingsWidget инициализирован
+2026-07-13 15:50:16 | DEBUG    | ui.main_window | Загрузка списка книг
+2026-07-13 15:50:16 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:16 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:16 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:16 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:50:16 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:50:16 | DEBUG    | controllers.book_controller | Загружено 0 книг
+2026-07-13 15:50:16 | INFO     | ui.main_window | Загружено 0 книг
+2026-07-13 15:50:16 | DEBUG    | database.connection | Настройки SQLite применены: foreign_keys=ON, journal_mode=WAL
+2026-07-13 15:50:16 | DEBUG    | database.connection | Проверка целостности БД: OK
+2026-07-13 15:50:16 | DEBUG    | database.connection | Соединение с БД установлено: C:\Users\kocie\Desktop\main\ForRead\dev\database\books.db
+2026-07-13 15:50:16 | DEBUG    | controllers.book_controller | Транзакция успешно завершена
+2026-07-13 15:50:16 | DEBUG    | controllers.book_controller | Соединение с БД закрыто
+2026-07-13 15:50:16 | DEBUG    | controllers.book_controller | Прогресс за 2026-07-13: 0 страниц
+2026-07-13 15:50:16 | INFO     | ui.main_window | MainWindow инициализирован
+2026-07-13 15:50:16 | INFO     | __main__ | Приложение запущено
