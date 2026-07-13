@@ -1,0 +1,42 @@
+# --- PyInstaller (артефакты сборки в корне) ---
+build/
+dist/
+*.spec
+*.exe
+*.manifest
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+
+# --- Базы данных и логи ---
+*.db
+dev/books.db
+dev/database/*.db
+dev/logs/*.log
+dev/logs/app.log
+!dev/logs/.gitkeep
+
+# --- Пользовательские данные (обложки) ---
+dev/data/covers/*
+!dev/data/covers/.gitkeep
+
+# --- IDE и ОС ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Тесты и прочее ---
+test.py
+*.test.py
+.pytest_cache/
+.coverage
+htmlcov/
