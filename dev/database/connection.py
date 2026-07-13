@@ -1,16 +1,17 @@
 import sqlite3
 import os
+import sys
 from pathlib import Path
 from contextlib import contextmanager
 from typing import Optional
 
 from utils.logger import get_logger
+from utils.paths import get_user_data_path
 
 logger = get_logger(__name__)
 
-# Путь к папке database
-BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "books.db"
+DB_PATH = get_user_data_path("database/books.db")
+BASE_DIR = DB_PATH.parent
 
 
 def _check_database_integrity(conn: sqlite3.Connection) -> bool:

@@ -34,3 +34,10 @@ dev/logs/app.log
 # Тестовые файлы
 test.py
 *.test.py
+
+# PyInstaller артефакты 
+build/
+dist/
+*.spec
+*.exe
+*.manifest

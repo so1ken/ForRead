@@ -13,16 +13,18 @@ import ui.onboarding_window as ui_onboarding
 # Импортируем логику бэкенда
 from database.connection import create_tables, get_connection
 from utils.logger import get_logger
-
 from utils.version import get_version
+from utils.paths import get_resource_path # <-- ДОБАВИЛИ ЭТО
 
 logger = get_logger(__name__)
 
 # Константы
 APP_NAME = "ForRead"
 APP_VERSION = get_version()
-DEFAULT_STYLE_PATH = "ui/styles.qss"
-ICON_PATH = "assets/icon.png"
+
+# Пути к встроенным ресурсам (теперь они работают и в dev, и в exe!)
+DEFAULT_STYLE_PATH = get_resource_path("ui/styles.qss")
+ICON_PATH = get_resource_path("ui/assets/icon.png")
 
 
 def check_is_first_run() -> bool:
@@ -128,24 +130,43 @@ def initialize_database() -> None:
 def main() -> None:
     """Главная функция приложения."""
     # Настройка кодировки консоли
-    sys.stdout.reconfigure(encoding='utf-8')
-    sys.stderr.reconfigure(encoding='utf-8')
+    if sys.stdout is not None:
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except AttributeError:
+            pass  # В старых версиях Python нет reconfigure
+    
+    if sys.stderr is not None:
+        try:
+            sys.stderr.reconfigure(encoding='utf-8')
+        except AttributeError:
+            pass
     
     logger.info("=== Запуск приложения %s v%s ===", APP_NAME, APP_VERSION)
 
     # Инициализация базы данных
     initialize_database()
 
-    # Создание приложения
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
     app.setApplicationVersion(APP_VERSION)
 
-    # Установка иконки
-    set_application_icon(app)
+    # Установка иконки приложения
+    if os.path.exists(ICON_PATH):
+        app.setWindowIcon(QIcon(ICON_PATH))
+        logger.info("Иконка приложения установлена: %s", ICON_PATH)
+    else:
+        logger.warning("Файл иконки не найден: %s", ICON_PATH)
 
     # Загрузка стилей
-    load_application_styles(app)
+    try:
+        with open(DEFAULT_STYLE_PATH, "r", encoding="utf-8") as f:
+            app.setStyleSheet(f.read())
+        logger.info("Стили загружены: %s", DEFAULT_STYLE_PATH)
+    except FileNotFoundError:
+        logger.warning("Файл стилей не найден: %s", DEFAULT_STYLE_PATH)
+    except Exception as e:
+        logger.error("Ошибка при загрузке стилей: %s", e)
 
     # Проверка первого запуска
     if check_is_first_run():

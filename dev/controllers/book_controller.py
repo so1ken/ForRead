@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from models.book import Book
 from database.connection import get_connection
 from utils.logger import get_logger
+from utils.paths import get_user_data_path
 
 logger = get_logger(__name__)
 
@@ -18,13 +19,14 @@ class BookController:
     """Контроллер для управления книгами и их обложками."""
     
     def __init__(self):
-        self.root_dir = Path(__file__).resolve().parent.parent
-        self.covers_dir = self.root_dir / "data" / "covers"
-        self.covers_dir.mkdir(parents=True, exist_ok=True)
+        # get_user_data_path автоматически создаст папку data/covers 
+        # в AppData (для exe) или в dev/ (для разработки)
+        self.covers_dir = get_user_data_path("data/covers")
         logger.debug("BookController инициализирован. Папка обложек: %s", self.covers_dir)
 
     @contextmanager
     def _get_db_connection(self):
+        """Контекстный менеджер для безопасной работы с БД."""
         conn = get_connection()
         conn.row_factory = sqlite3.Row
         try:
@@ -40,6 +42,15 @@ class BookController:
             logger.debug("Соединение с БД закрыто")
 
     def _save_cover_locally(self, original_path: str) -> str:
+        """
+        Копирует файл обложки в data/covers и возвращает относительный путь.
+        
+        Args:
+            original_path: Путь к исходному файлу
+            
+        Returns:
+            Относительный путь к сохранённой обложке или пустую строку
+        """
         if not original_path:
             logger.warning("Путь к обложке пустой")
             return ""
@@ -64,7 +75,8 @@ class BookController:
             # Копируем файл
             shutil.copy2(original_path, target_path)
             
-            relative_path = str(target_path.relative_to(self.root_dir)).replace("\\", "/")
+            # Формируем относительный путь для сохранения в БД (всегда начинается с data/covers/)
+            relative_path = f"data/covers/{new_filename}".replace("\\", "/")
             logger.info("Обложка сохранена: %s -> %s", original_path, relative_path)
             return relative_path
             
@@ -73,13 +85,23 @@ class BookController:
             return ""
 
     def _delete_cover(self, relative_path: str) -> bool:
+        """
+        Удаляет файл обложки, если он существует.
+        
+        Args:
+            relative_path: Относительный путь к файлу
+            
+        Returns:
+            True если файл удалён или не существовал, False если ошибка
+        """
         if not relative_path:
             return True
         
         try:
-            full_path = self.root_dir / relative_path
+            # Получаем правильный абсолютный путь через нашу утилиту
+            full_path = get_user_data_path(relative_path)
             
-            # Безопасность: проверяем что файл в папке covers
+            # Безопасность: проверяем что файл действительно внутри папки covers
             try:
                 full_path.resolve().relative_to(self.covers_dir.resolve())
             except ValueError:
@@ -97,11 +119,20 @@ class BookController:
             return False
 
     def get_absolute_path(self, relative_path: str) -> str:
-        """Возвращает абсолютный путь к файлу обложки."""
+        """
+        Возвращает абсолютный путь к файлу обложки.
+        
+        Args:
+            relative_path: Относительный путь к файлу
+            
+        Returns:
+            Абсолютный путь к файлу
+        """
         if not relative_path:
             return ""
         
-        full_path = self.root_dir / relative_path
+        # Используем get_user_data_path для получения правильного абсолютного пути
+        full_path = get_user_data_path(relative_path)
         
         if not full_path.exists():
             logger.warning("Файл обложки не найден: %s", full_path)
@@ -109,7 +140,12 @@ class BookController:
         return str(full_path)
 
     def _validate_book_data(self, title: str, pages_total: int) -> tuple[bool, str]:
-
+        """
+        Валидирует данные книги.
+        
+        Returns:
+            (is_valid, error_message)
+        """
         if not title or not title.strip():
             return False, "Название книги не может быть пустым"
         
@@ -125,6 +161,18 @@ class BookController:
         return True, ""
 
     def add_book(self, title: str, author: str, pages_total: int, cover_path: str = "") -> bool:
+        """
+        Добавляет новую книгу в базу данных.
+        
+        Args:
+            title: Название книги
+            author: Автор
+            pages_total: Общее количество страниц
+            cover_path: Путь к файлу обложки
+            
+        Returns:
+            True если книга добавлена успешно
+        """
         # Валидация
         is_valid, error_msg = self._validate_book_data(title, pages_total)
         if not is_valid:
@@ -157,6 +205,16 @@ class BookController:
             return False
 
     def update_book_cover(self, book_id: int, new_cover_path: str) -> bool:
+        """
+        Обновляет обложку книги.
+        
+        Args:
+            book_id: ID книги
+            new_cover_path: Путь к новой обложке
+            
+        Returns:
+            True если обложка обновлена успешно
+        """
         if book_id <= 0:
             logger.error("Некорректный ID книги: %d", book_id)
             return False
@@ -222,6 +280,15 @@ class BookController:
             return []
 
     def delete_book(self, book_id: int) -> bool:
+        """
+        Удаляет книгу и её обложку.
+        
+        Args:
+            book_id: ID книги для удаления
+            
+        Returns:
+            True если книга удалена успешно
+        """
         if book_id <= 0:
             logger.error("Некорректный ID книги для удаления: %d", book_id)
             return False
@@ -285,6 +352,12 @@ class BookController:
             return None
 
     def update_book(self, book_id: int, title: str, author: str, pages_total: int) -> bool:
+        """
+        Обновляет информацию о книге.
+        
+        Returns:
+            True если книга обновлена успешно
+        """
         if book_id <= 0:
             logger.error("Некорректный ID книги: %d", book_id)
             return False
@@ -412,6 +485,15 @@ class BookController:
             return False
 
     def add_to_today_progress(self, pages: int) -> bool:
+        """
+        Добавляет страницы к сегодняшнему прогрессу.
+        
+        Args:
+            pages: Количество прочитанных страниц (должно быть > 0)
+            
+        Returns:
+            True если прогресс обновлён успешно
+        """
         if pages <= 0:
             logger.warning("Попытка добавить неположительное количество страниц: %d", pages)
             return False

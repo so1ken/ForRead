@@ -20,6 +20,7 @@ from ui.widgets.edit_book_widget import EditBookWidget
 from controllers.book_controller import BookController
 from database.connection import get_connection
 from utils.logger import get_logger
+from main import get_resource_path
 
 logger = get_logger(__name__)
 
@@ -91,8 +92,9 @@ class MainWindow(QMainWindow):
 
     def _setup_window_icon(self) -> None:
         """Устанавливает иконку окна приложения."""
-        base_dir = os.path.dirname(os.path.abspath(__file__))
-        icon_path = os.path.join(base_dir, "assets", "icon.png")
+        from utils.paths import get_resource_path
+        
+        icon_path = get_resource_path("ui/assets/icon.png")
 
         if os.path.exists(icon_path):
             icon = QIcon(icon_path)
