@@ -228,42 +228,40 @@ class SettingsWidget(QWidget):
         
         return True
 
-    def save_settings(self) -> None:
-        """Сохраняет настройки пользователя в базу данных."""
-        if not self._validate_inputs():
-            return
-        
+    def save_settings(self):
         name = self.name_input.text().strip()
         goal = self.goal_input.value()
         
-        logger.info("Сохранение настроек: name='%s', daily_goal=%d", name, goal)
+        if not name:
+            QMessageBox.warning(self, "Ошибка", "Имя не может быть пустым!")
+            return
         
         conn = get_connection()
         cursor = conn.cursor()
-        
         try:
+            # Обновляем первый найденный профиль (не зависимо от rowid)
             cursor.execute(
-                "UPDATE user_profile SET name = ?, daily_goal = ? WHERE rowid = 1",
+                """UPDATE user_profile 
+                   SET name = ?, daily_goal = ? 
+                   WHERE id = (SELECT id FROM user_profile LIMIT 1)""",
                 (name, goal)
             )
-            conn.commit()
-            
-            # Проверяем что запись действительно обновилась
+        
+            # Проверяем что обновление произошло
             if cursor.rowcount == 0:
-                logger.warning("Профиль пользователя не найден (rowid=1)")
-                QMessageBox.warning(self, "Внимание", "Профиль не найден. Настройки не сохранены.")
+                logger.warning("Профиль не найден для обновления")
+                QMessageBox.warning(self, "Ошибка", "Профиль не найден!")
                 return
             
+            conn.commit()
             QMessageBox.information(self, "Успех", "Настройки сохранены!")
             
             # Обновляем daily_goal в main_window
             self.main_window.daily_goal = goal
             
-            # Обновляем трекер прогресса
+            # И обновляем трекер прогресса
             self.main_window.update_tracker()
-            
-            logger.info("Настройки успешно сохранены")
-            
+
             # Возвращаемся в библиотеку
             self.back_signal.emit()
             

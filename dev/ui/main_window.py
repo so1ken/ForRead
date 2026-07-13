@@ -83,7 +83,11 @@ class MainWindow(QMainWindow):
         self.reading_widget: Optional[ReadingWidget] = None
         self.edit_library_widget: Optional[EditLibraryWidget] = None
         self.edit_book_widget: Optional[EditBookWidget] = None
-        
+
+        # Кнопка профиля (для обновления аватара)
+        self.profile_btn: Optional[QPushButton] = None
+        self.user_name: str = DEFAULT_USER_NAME
+
         self._setup_window_icon()
         self.setup_ui()
         self.load_books()
@@ -187,15 +191,8 @@ class MainWindow(QMainWindow):
         return sidebar
 
     def _create_profile_button(self, user_name: str) -> QPushButton:
-        """
-        Создаёт кнопку профиля с аватаром (первая буква имени).
-        
-        Args:
-            user_name: Имя пользователя
-            
-        Returns:
-            QPushButton с иконкой-аватаром
-        """
+        """Создаёт кнопку профиля с аватаром (первая буква имени)."""
+        self.user_name = user_name
         first_letter = user_name[0].upper() if user_name else "?"
         
         profile_btn = QPushButton()
@@ -212,6 +209,8 @@ class MainWindow(QMainWindow):
         profile_btn.setIcon(QIcon(avatar))
         profile_btn.setIconSize(QSize(AVATAR_SIZE, AVATAR_SIZE))
         
+        # Сохраняем ссылку для последующего обновления
+        self.profile_btn = profile_btn
         return profile_btn
 
     def _draw_avatar(self, letter: str) -> QPixmap:
@@ -459,11 +458,49 @@ class MainWindow(QMainWindow):
         logger.debug("Переход на страницу библиотеки")
         self.main_stack.setCurrentIndex(0)
         self.load_books()
+        self.update_profile_button()
 
     def go_to_settings(self) -> None:
         """Переход на страницу настроек."""
         logger.debug("Переход на страницу настроек")
         self.main_stack.setCurrentIndex(2)
+
+    def update_profile_button(self) -> None:
+        """Обновляет аватар профиля при изменении имени пользователя."""
+        if self.profile_btn is None:
+            logger.debug("profile_btn не инициализирован, пропускаем обновление")
+            return
+        
+        try:
+            # Получаем актуальные данные из БД
+            user_name, daily_goal = self.get_user_data()
+            
+            # Проверяем, изменилось ли имя
+            if user_name == self.user_name:
+                logger.debug("Имя не изменилось, обновление не требуется")
+                return
+            
+            logger.info("Обновление аватара: %s -> %s", self.user_name, user_name)
+            self.user_name = user_name
+            self.daily_goal = daily_goal
+            
+            # Перерисовываем аватар
+            first_letter = user_name[0].upper() if user_name else "?"
+            avatar = self._draw_avatar(first_letter)
+            
+            # Очищаем старую иконку перед установкой новой (важно для памяти!)
+            self.profile_btn.setIcon(QIcon())
+            self.profile_btn.setIconSize(QSize(0, 0))
+            
+            # Устанавливаем новую иконку
+            self.profile_btn.setIcon(QIcon(avatar))
+            self.profile_btn.setIconSize(QSize(AVATAR_SIZE, AVATAR_SIZE))
+            
+            logger.info("Аватар профиля обновлён для: %s", user_name)
+            
+        except Exception as e:
+            logger.error("Ошибка при обновлении аватара: %s", e)
+            # Не даем приложению упасть из-за аватара
 
     def go_to_reading(self, book) -> None:
         """
