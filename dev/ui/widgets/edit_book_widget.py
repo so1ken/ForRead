@@ -133,22 +133,45 @@ class EditBookWidget(QWidget):
         cover_frame.setStyleSheet("background-color: transparent;")
         
         cover_layout = QVBoxLayout(cover_frame)
-        cover_layout.setSpacing(COVER_SECTION_SPACING)
+        cover_layout.setContentsMargins(0, 0, 0, 0)
+        cover_layout.setSpacing(15)  # Гарантированный отступ между картинкой и кнопкой
+        cover_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)  # Центрируем всё содержимое
         
         self.cover_preview = QLabel()
         self.cover_preview.setFixedSize(COVER_WIDTH, COVER_HEIGHT)
         self.cover_preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
+        # ДОБАВЛЕНО: Сплошной фон и скругление, чтобы блок был "твердым" и не просвечивал
+        self.cover_preview.setStyleSheet(f"""
+            QLabel {{
+                background-color: #2A2A2A;
+                border-radius: {COVER_BORDER_RADIUS}px;
+            }}
+        """)
+        
         if self.cover_path:
             self._load_cover_preview(self.cover_path)
+        else:
+            # Если обложки нет, показываем аккуратную заглушку
+            self.cover_preview.setText("Нет обложки")
+            self.cover_preview.setStyleSheet(f"""
+                QLabel {{
+                    background-color: #2A2A2A;
+                    color: #666666;
+                    font-size: 14px;
+                    border-radius: {COVER_BORDER_RADIUS}px;
+                }}
+            """)
         
         btn_cover = QPushButton("Изменить обложку")
         btn_cover.setObjectName("PrimaryButton")
         btn_cover.setFixedHeight(BUTTON_COVER_HEIGHT)
+        btn_cover.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_cover.clicked.connect(self._select_cover)
         
-        cover_layout.addWidget(self.cover_preview, alignment=Qt.AlignmentFlag.AlignCenter)
-        cover_layout.addWidget(btn_cover, alignment=Qt.AlignmentFlag.AlignCenter)
+        # Убираем alignment из addWidget, так как мы уже выровняли весь layout
+        cover_layout.addWidget(self.cover_preview)
+        cover_layout.addWidget(btn_cover)
         
         return cover_frame
 

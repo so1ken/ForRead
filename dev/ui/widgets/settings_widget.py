@@ -110,7 +110,7 @@ class SettingsWidget(QWidget):
         form_layout.addLayout(goal_layout)
 
         # Кнопка сохранения
-        btn_save = QPushButton("💾 Сохранить настройки")
+        btn_save = QPushButton("Сохранить настройки")
         btn_save.setObjectName("PrimaryButton")
         btn_save.setFixedHeight(BUTTON_HEIGHT)
         btn_save.clicked.connect(self.save_settings)
@@ -130,7 +130,7 @@ class SettingsWidget(QWidget):
         """
         name_layout = QHBoxLayout()
         
-        name_label = QLabel("👤 Имя:")
+        name_label = QLabel("Имя:")
         name_label.setStyleSheet(f"""
             font-size: {LABEL_FONT_SIZE}px; 
             color: #AAAAAA;
@@ -172,7 +172,7 @@ class SettingsWidget(QWidget):
         """
         goal_layout = QHBoxLayout()
         
-        goal_label = QLabel("🎯 Дневная цель (страниц):")
+        goal_label = QLabel("Дневная цель (страниц):")
         goal_label.setStyleSheet(f"""
             font-size: {LABEL_FONT_SIZE}px; 
             color: #AAAAAA;

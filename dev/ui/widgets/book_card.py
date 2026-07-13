@@ -9,10 +9,10 @@ logger = get_logger(__name__)
 
 # Константы
 CARD_WIDTH = 220
-CARD_HEIGHT = 350
+CARD_HEIGHT = 330
 CARD_MARGIN = 15
 COVER_WIDTH = 190
-COVER_HEIGHT = 260
+COVER_HEIGHT = 220
 COVER_BORDER_RADIUS = 12
 PROGRESS_BAR_HEIGHT = 4
 
@@ -68,8 +68,16 @@ class BookCard(QFrame):
         
         layout.addWidget(self.cover_label, alignment=Qt.AlignmentFlag.AlignCenter)
 
-        # Название
-        title_lbl = QLabel(self.book.title)
+        # Название 
+        max_title_length = 45
+        title = self.book.title
+        if len(title) > max_title_length:
+            title = title[:max_title_length-3] + "..."
+        
+        title_lbl = QLabel(title)
+        title_lbl.setWordWrap(True)
+        title_lbl.setMaximumWidth(COVER_WIDTH)
+        title_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title_lbl.setStyleSheet("""
             font-weight: bold; 
             font-size: 15px; 
@@ -77,11 +85,13 @@ class BookCard(QFrame):
             color: #FFFFFF;
             background-color: transparent;
         """)
-        title_lbl.setWordWrap(True)
         title_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
         
-        # Автор
+        # Автор (ИСПРАВЛЕНО)
         author_lbl = QLabel(self.book.author)
+        author_lbl.setWordWrap(True)
+        author_lbl.setMaximumWidth(COVER_WIDTH)  # Ключевое исправление
+        author_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         author_lbl.setStyleSheet("""
             color: #AAAAAA; 
             font-size: 13px;
