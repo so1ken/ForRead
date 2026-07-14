@@ -258,8 +258,9 @@ class BookController:
         try:
             with self._get_db_connection() as conn:
                 cursor = conn.cursor()
+                # ВАЖНО: status добавлен в SELECT
                 cursor.execute(
-                    'SELECT id, title, author, pages_total, pages_read, review, cover_path FROM books'
+                    'SELECT id, title, author, pages_total, pages_read, status, review, cover_path FROM books'
                 )
                 rows = cursor.fetchall()
             
@@ -267,7 +268,7 @@ class BookController:
                 Book(
                     row['id'], row['title'], row['author'],
                     row['pages_total'], row['pages_read'],
-                    row['review'], row['cover_path']
+                    row['status'], row['review'], row['cover_path'] # ВАЖНО: правильный порядок
                 )
                 for row in rows
             ]
@@ -329,7 +330,7 @@ class BookController:
             with self._get_db_connection() as conn:
                 cursor = conn.cursor()
                 cursor.execute(
-                    'SELECT id, title, author, pages_total, pages_read, review, cover_path '
+                    'SELECT id, title, author, pages_total, pages_read, status, review, cover_path '
                     'FROM books WHERE id = ?',
                     (book_id,)
                 )
@@ -339,7 +340,7 @@ class BookController:
                 book = Book(
                     row['id'], row['title'], row['author'],
                     row['pages_total'], row['pages_read'],
-                    row['review'], row['cover_path']
+                    row['status'], row['review'], row['cover_path'] # ВАЖНО: правильный порядок
                 )
                 logger.debug("Книга найдена: ID=%d, title='%s'", book_id, book.title)
                 return book
@@ -411,6 +412,37 @@ class BookController:
             
         except Exception as e:
             logger.error("Ошибка при обновлении отзыва книги ID=%d: %s", book_id, e)
+            return False
+
+    def update_book_status(self, book_id: int, new_status: str) -> bool:
+        """Обновляет статус чтения книги."""
+        if book_id <= 0:
+            logger.error("Некорректный ID книги: %d", book_id)
+            return False
+        
+        valid_statuses = {"planned", "reading", "completed"}
+        if new_status not in valid_statuses:
+            logger.error("Некорректный статус: %s", new_status)
+            return False
+        
+        try:
+            with self._get_db_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    "UPDATE books SET status = ? WHERE id = ?",
+                    (new_status, book_id)
+                )
+                updated_rows = cursor.rowcount
+            
+            if updated_rows == 0:
+                logger.warning("Книга не найдена для обновления статуса: ID=%d", book_id)
+                return False
+            
+            logger.info("Статус книги ID=%d обновлён на: %s", book_id, new_status)
+            return True
+            
+        except Exception as e:
+            logger.error("Ошибка при обновлении статуса книги ID=%d: %s", book_id, e)
             return False
 
     def get_books_count(self) -> int:

@@ -10,6 +10,7 @@ class Book:
     author: str = ""
     pages_total: int = 0
     pages_read: int = 0
+    status: str = "planned"
     review: str = ""
     cover_path: str = ""
     
@@ -95,6 +96,7 @@ class Book:
             "author": self.author,
             "pages_total": self.pages_total,
             "pages_read": self.pages_read,
+            "status": self.status,
             "review": self.review,
             "cover_path": self.cover_path,
             "progress_percentage": self.progress_percentage,
@@ -120,6 +122,7 @@ class Book:
             author=data.get("author", ""),
             pages_total=data.get("pages_total", 0),
             pages_read=data.get("pages_read", 0),
+            status=data.get("status", "planned"),
             review=data.get("review", ""),
             cover_path=data.get("cover_path", "")
         )

@@ -1,12 +1,13 @@
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, 
-    QSpinBox, QPushButton, QFrame, QProgressBar
+    QSpinBox, QPushButton, QFrame, QProgressBar, QComboBox
 )
 from PyQt6.QtCore import Qt, pyqtSignal, QRectF
 from PyQt6.QtGui import QPixmap, QPainter, QPainterPath
 from typing import Optional
 
 from utils.logger import get_logger
+from models.book_status import BookStatus 
 
 logger = get_logger(__name__)
 
@@ -15,8 +16,8 @@ PAGE_MARGIN_X = 40
 PAGE_MARGIN_Y = 30
 PAGE_SPACING = 20
 HEADER_SPACING = 120
-FORM_MARGIN = 30
-FORM_SPACING = 20
+FORM_MARGIN = 20
+FORM_SPACING = 15
 COVER_WIDTH = 160
 COVER_HEIGHT = 220
 COVER_BORDER_RADIUS = 12
@@ -32,20 +33,20 @@ INPUT_SPACING = 12
 INPUT_LABEL_FONT_SIZE = 15
 SPINBOX_WIDTH = 180
 SPINBOX_HEIGHT = 45
-SPINBOX_FONT_SIZE = 16
 BUTTON_HEIGHT = 45
 BUTTON_SPACING = 15
-DEFAULT_PAGES_TO_ADD = 10
+DEFAULT_PAGES_TO_ADD = 0
 
+STATUS_SECTION_SPACING = 15
+STATUS_LABEL_FONT_SIZE = 15
+COMBOBOX_HEIGHT = 45
+COMBOBOX_WIDTH = 200
+
+MIN_WINDOW_WIDTH = 600
+MIN_WINDOW_HEIGHT = 650
 
 class ReadingWidget(QWidget):
-    """
-    Виджет для отметки прочитанных страниц книги.
-    
-    Signals:
-        back_signal: Эмитируется при возврате назад
-        progress_saved_signal: Эмитируется после сохранения прогресса
-    """
+    """Виджет для отметки прочитанных страниц книги."""
     back_signal = pyqtSignal()
     progress_saved_signal = pyqtSignal(int)
     
@@ -54,24 +55,26 @@ class ReadingWidget(QWidget):
         self.book = book
         self.controller = controller
         self.setStyleSheet("background-color: #1A1A1A;")
-        self.setup_ui()
-        logger.debug("ReadingWidget инициализирован для книги: %s", book.title)
+        
+        self.setMinimumSize(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)
+        
+        try:
+            self.setup_ui()
+            logger.debug("ReadingWidget успешно инициализирован для: %s", book.title)
+        except Exception as e:
+            logger.critical("Критичиская ошибка в ReadingWidget: %s", e, exc_info=True)
+            raise
 
     def setup_ui(self) -> None:
-        """Настройка пользовательского интерфейса."""
         layout = QVBoxLayout(self)
         layout.setContentsMargins(PAGE_MARGIN_X, PAGE_MARGIN_Y, PAGE_MARGIN_X, PAGE_MARGIN_Y)
         layout.setSpacing(PAGE_SPACING)
 
-        header_layout = self._create_header()
-        layout.addLayout(header_layout)
-
-        form_container = self._create_form()
-        layout.addWidget(form_container)
+        layout.addLayout(self._create_header())
+        layout.addWidget(self._create_form())
         layout.addStretch()
 
     def _create_header(self) -> QHBoxLayout:
-        """Создаёт заголовок с кнопкой назад."""
         header_layout = QHBoxLayout()
         
         btn_back = QPushButton("← Назад")
@@ -80,12 +83,7 @@ class ReadingWidget(QWidget):
         btn_back.clicked.connect(lambda: self.back_signal.emit())
         
         title = QLabel(f"📖 {self.book.title}")
-        title.setStyleSheet("""
-            font-size: 22px; 
-            font-weight: bold; 
-            color: #FFFFFF;
-            background-color: transparent;
-        """)
+        title.setStyleSheet("font-size: 22px; font-weight: bold; color: #FFFFFF; background-color: transparent;")
         title.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
         
         header_layout.addWidget(btn_back)
@@ -97,32 +95,35 @@ class ReadingWidget(QWidget):
         return header_layout
 
     def _create_form(self) -> QFrame:
-        """Создаёт основную форму."""
         form_container = QFrame()
         form_container.setObjectName("FormContainer")
         
         form_layout = QVBoxLayout(form_container)
-        form_layout.setContentsMargins(FORM_MARGIN, FORM_MARGIN, FORM_MARGIN, FORM_MARGIN)
-        form_layout.setSpacing(FORM_SPACING)
+        form_layout.setContentsMargins(20, 20, 20, 20)
+        form_layout.setSpacing(15)
 
+        # Обложка с фиксированным контейнером
+        cover_container = QWidget()
+        cover_container.setFixedSize(COVER_WIDTH, COVER_HEIGHT + 40)  # +40 для текста под обложкой
+        cover_layout = QVBoxLayout(cover_container)
+        cover_layout.setContentsMargins(0, 0, 0, 0)
+        cover_layout.setSpacing(5)
+        
         cover_label = self._create_cover_label()
-        form_layout.addWidget(cover_label, alignment=Qt.AlignmentFlag.AlignCenter)
-
-        title_lbl = self._create_title_label()
-        form_layout.addWidget(title_lbl)
-
-        author_lbl = self._create_author_label()
-        form_layout.addWidget(author_lbl)
-
-        progress_frame = self._create_progress_section()
-        form_layout.addWidget(progress_frame)
-
-        input_frame = self._create_input_section()
-        form_layout.addWidget(input_frame)
-
-        btn_layout = self._create_buttons_section()
-        form_layout.addLayout(btn_layout)
-
+        cover_layout.addWidget(cover_label, alignment=Qt.AlignmentFlag.AlignCenter)
+        
+        form_layout.addWidget(cover_container, alignment=Qt.AlignmentFlag.AlignCenter)
+        
+        # Название и автор
+        form_layout.addWidget(self._create_title_label())
+        form_layout.addWidget(self._create_author_label())
+        
+        # Остальные секции
+        form_layout.addWidget(self._create_progress_section())
+        form_layout.addWidget(self._create_input_section())
+        form_layout.addWidget(self._create_status_section())
+        
+        form_layout.addLayout(self._create_buttons_section())
         return form_container
 
     def _create_cover_label(self) -> QLabel:
@@ -144,16 +145,13 @@ class ReadingWidget(QWidget):
         return cover_label
 
     def _load_cover_pixmap(self) -> Optional[QPixmap]:
-        """Загружает и обрабатывает обложку с закруглёнными углами."""
         try:
             path = self.controller.get_absolute_path(self.book.cover_path)
-            
             pixmap = QPixmap(path).scaled(
                 COVER_WIDTH, COVER_HEIGHT,
                 Qt.AspectRatioMode.KeepAspectRatioByExpanding,
                 Qt.TransformationMode.SmoothTransformation
             )
-            
             rounded = QPixmap(COVER_WIDTH, COVER_HEIGHT)
             rounded.fill(Qt.GlobalColor.transparent)
             
@@ -161,77 +159,42 @@ class ReadingWidget(QWidget):
             try:
                 painter.setRenderHint(QPainter.RenderHint.Antialiasing)
                 clip_path = QPainterPath()
-                clip_path.addRoundedRect(
-                    QRectF(0, 0, COVER_WIDTH, COVER_HEIGHT),
-                    COVER_BORDER_RADIUS, COVER_BORDER_RADIUS
-                )
+                clip_path.addRoundedRect(QRectF(0, 0, COVER_WIDTH, COVER_HEIGHT), COVER_BORDER_RADIUS, COVER_BORDER_RADIUS)
                 painter.setClipPath(clip_path)
                 painter.drawPixmap(0, 0, pixmap)
             finally:
                 painter.end()
-            
             return rounded
-            
         except Exception as e:
             logger.error("Ошибка загрузки обложки для '%s': %s", self.book.title, e)
             return None
 
     def _set_cover_placeholder(self, label: QLabel) -> None:
-        """Устанавливает placeholder для обложки."""
         label.setText("")
-        label.setStyleSheet(f"""
-            font-size: {COVER_FONT_SIZE}px; 
-            background-color: #2A2A2A; 
-            border-radius: {COVER_BORDER_RADIUS}px;
-        """)
+        label.setStyleSheet(f"font-size: {COVER_FONT_SIZE}px; background-color: #2A2A2A; border-radius: {COVER_BORDER_RADIUS}px;")
 
     def _create_title_label(self) -> QLabel:
-        """Создаёт label с названием книги."""
         title_lbl = QLabel(self.book.title)
-        title_lbl.setStyleSheet(f"""
-            font-size: {TITLE_FONT_SIZE}px; 
-            font-weight: bold; 
-            color: #FFFFFF;
-            background-color: transparent;
-        """)
+        title_lbl.setStyleSheet(f"font-size: {TITLE_FONT_SIZE}px; font-weight: bold; color: #FFFFFF; background-color: transparent;")
         title_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        title_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
         return title_lbl
 
     def _create_author_label(self) -> QLabel:
-        """Создаёт label с автором."""
         author_lbl = QLabel(self.book.author)
-        author_lbl.setStyleSheet(f"""
-            font-size: {AUTHOR_FONT_SIZE}px; 
-            color: #AAAAAA;
-            background-color: transparent;
-        """)
+        author_lbl.setStyleSheet(f"font-size: {AUTHOR_FONT_SIZE}px; color: #AAAAAA; background-color: transparent;")
         author_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        author_lbl.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
         return author_lbl
 
     def _create_progress_section(self) -> QFrame:
-        """Создаёт секцию с прогрессом чтения."""
         progress_frame = QFrame()
         progress_frame.setObjectName("TrackerFrame")
-        
         progress_layout = QVBoxLayout(progress_frame)
-        progress_layout.setContentsMargins(
-            PROGRESS_FRAME_MARGIN_X, PROGRESS_FRAME_MARGIN_Y,
-            PROGRESS_FRAME_MARGIN_X, PROGRESS_FRAME_MARGIN_Y
-        )
+        progress_layout.setContentsMargins(PROGRESS_FRAME_MARGIN_X, PROGRESS_FRAME_MARGIN_Y, PROGRESS_FRAME_MARGIN_X, PROGRESS_FRAME_MARGIN_Y)
         progress_layout.setSpacing(PROGRESS_FRAME_SPACING)
         
-        self.progress_info = QLabel(
-            f"Прочитано: {self.book.pages_read} / {self.book.pages_total} страниц"
-        )
-        self.progress_info.setStyleSheet(f"""
-            font-size: {PROGRESS_INFO_FONT_SIZE}px; 
-            color: #AAAAAA;
-            background-color: transparent;
-        """)
+        self.progress_info = QLabel(f"Прочитано: {self.book.pages_read} / {self.book.pages_total} страниц")
+        self.progress_info.setStyleSheet(f"font-size: {PROGRESS_INFO_FONT_SIZE}px; color: #AAAAAA; background-color: transparent;")
         self.progress_info.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.progress_info.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
         
         self.progress_bar = QProgressBar()
         self.progress_bar.setRange(0, max(1, self.book.pages_total))
@@ -242,36 +205,106 @@ class ReadingWidget(QWidget):
         
         progress_layout.addWidget(self.progress_info)
         progress_layout.addWidget(self.progress_bar)
-        
         return progress_frame
-
+    
     def _create_input_section(self) -> QFrame:
-        """Создаёт секцию с вводом количества прочитанных страниц."""
+        """Создаёт компактную секцию с вводом страниц (в одну строку)."""
         input_frame = QFrame()
         input_frame.setStyleSheet("background-color: transparent;")
         
-        input_layout = QVBoxLayout(input_frame)
-        input_layout.setSpacing(INPUT_SPACING)
+        # Используем QHBoxLayout как в статусе
+        input_layout = QHBoxLayout(input_frame)
+        input_layout.setContentsMargins(0, 10, 0, 10)
+        input_layout.setSpacing(15)
         
         input_label = QLabel("Сколько страниц прочитал сейчас?")
-        input_label.setStyleSheet(f"""
-            font-size: {INPUT_LABEL_FONT_SIZE}px; 
-            color: #FFFFFF; 
+        input_label.setStyleSheet("""
+            font-size: 15px; 
+            color: #AAAAAA; 
             font-weight: bold;
             background-color: transparent;
         """)
-        input_label.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
         
         self.pages_input = self._create_spinbox()
         
         input_layout.addWidget(input_label)
-        input_layout.addWidget(self.pages_input, alignment=Qt.AlignmentFlag.AlignCenter)
+        input_layout.addWidget(self.pages_input)
+        input_layout.addStretch()
         
         return input_frame
 
+    def _create_status_section(self) -> QFrame:
+        """Создаёт компактную секцию со статусом (в одну строку)."""
+        status_frame = QFrame()
+        status_frame.setStyleSheet("background-color: transparent;")
+        
+        # Используем QHBoxLayout для компактности
+        status_layout = QHBoxLayout(status_frame)
+        status_layout.setContentsMargins(0, 10, 0, 10)  # Уменьшаем отступы
+        status_layout.setSpacing(15)
+        
+        status_label = QLabel("Статус:")
+        status_label.setStyleSheet("""
+            font-size: 15px; 
+            color: #AAAAAA; 
+            font-weight: bold;
+            background-color: transparent;
+        """)
+        
+        self.status_combo = self._create_status_combobox()
+        
+        status_layout.addWidget(status_label)
+        status_layout.addWidget(self.status_combo)
+        status_layout.addStretch()  # Чтобы всё было слева
+        
+        return status_frame
+
+    def _create_status_combobox(self) -> QComboBox:
+        """Создаёт выпадающий список для выбора статуса."""
+        combo = QComboBox()
+        combo.addItems([
+            BookStatus.get_display_name("planned"),
+            BookStatus.get_display_name("reading"),
+            BookStatus.get_display_name("completed")
+        ])
+        combo.setFixedWidth(180)  # Уменьшили с 200
+        combo.setFixedHeight(40)  # Уменьшили с 45
+        combo.setStyleSheet("""
+            QComboBox { 
+                background-color: #2A2A2A; 
+                border: 2px solid #3A3A3A; 
+                border-radius: 8px; 
+                padding: 0 15px; 
+                font-size: 14px; 
+                color: #FFFFFF;
+                text-align: center;
+            }
+            QComboBox:focus { 
+                border: 2px solid #4A9EFF; 
+                background-color: #2F2F2F; 
+            }
+            QComboBox::drop-down { 
+                border: none; 
+                width: 25px; 
+                border-top-right-radius: 6px; 
+                border-bottom-right-radius: 6px; 
+            }
+            QComboBox::down-arrow { 
+                image: none; 
+                border-left: 4px solid transparent; 
+                border-right: 4px solid transparent; 
+                border-top: 6px solid #4A9EFF; 
+                margin-right: 5px; 
+            }
+        """)
+        
+        current_status = getattr(self.book, 'status', 'planned')
+        status_mapping = {"planned": 0, "reading": 1, "completed": 2}
+        combo.setCurrentIndex(status_mapping.get(current_status, 0))
+        
+        return combo
+
     def _create_spinbox(self) -> QSpinBox:
-        """Создаёт spinbox для ввода страниц."""
-        # Прямое вычисление вместо property
         pages_left = self.book.pages_total - self.book.pages_read
         max_pages = max(1, pages_left)
         
@@ -282,64 +315,14 @@ class ReadingWidget(QWidget):
         spinbox.setFixedHeight(SPINBOX_HEIGHT)
         spinbox.setAlignment(Qt.AlignmentFlag.AlignCenter)
         spinbox.setStyleSheet("""
-            QSpinBox {
-                background-color: #2A2A2A;
-                border: 2px solid #3A3A3A;
-                border-radius: 10px;
-                padding: 0 40px 0 15px;
-                font-size: 16px;
-                color: #FFFFFF;
-            }
-            QSpinBox:focus {
-                border: 2px solid #4A9EFF;
-                background-color: #2F2F2F;
-            }
-            QSpinBox::up-button {
-                width: 25px;
-                height: 21px;
-                border: none;
-                background-color: transparent;
-                subcontrol-origin: border;
-                subcontrol-position: top right;
-                padding-right: 3px;
-            }
-            QSpinBox::up-button:hover {
-                background-color: #3A3A3A;
-                border-top-right-radius: 8px;
-            }
-            QSpinBox::up-arrow {
-                width: 8px;
-                height: 8px;
-                image: none;
-                background-color: #4A9EFF;
-                border-radius: 2px;
-            }
-            QSpinBox::down-button {
-                width: 25px;
-                height: 21px;
-                border: none;
-                background-color: transparent;
-                subcontrol-origin: border;
-                subcontrol-position: bottom right;
-                padding-right: 3px;
-            }
-            QSpinBox::down-button:hover {
-                background-color: #3A3A3A;
-                border-bottom-right-radius: 8px;
-            }
-            QSpinBox::down-arrow {
-                width: 8px;
-                height: 8px;
-                image: none;
-                background-color: #4A9EFF;
-                border-radius: 2px;
-            }
+            QSpinBox { background-color: #2A2A2A; border: 2px solid #3A3A3A; border-radius: 10px; padding: 0 40px 0 15px; font-size: 16px; color: #FFFFFF; }
+            QSpinBox:focus { border: 2px solid #4A9EFF; background-color: #2F2F2F; }
+            QSpinBox::up-button, QSpinBox::down-button { width: 25px; border: none; background-color: transparent; }
+            QSpinBox::up-arrow, QSpinBox::down-arrow { image: none; background-color: #4A9EFF; border-radius: 2px; width: 8px; height: 8px; }
         """)
-        
         return spinbox
 
     def _create_buttons_section(self) -> QHBoxLayout:
-        """Создаёт секцию с кнопками."""
         btn_layout = QHBoxLayout()
         btn_layout.setSpacing(BUTTON_SPACING)
         
@@ -355,54 +338,47 @@ class ReadingWidget(QWidget):
         
         btn_layout.addWidget(btn_cancel)
         btn_layout.addWidget(btn_save)
-        
         return btn_layout
 
     def save_progress(self) -> None:
-        """Сохраняет прогресс чтения."""
         pages_to_add = self.pages_input.value()
-        
         if pages_to_add <= 0:
             logger.warning("Попытка добавить 0 или отрицательное количество страниц")
             return
         
-        # Прямое вычисление вместо property
         pages_left = self.book.pages_total - self.book.pages_read
         if pages_left <= 0:
             logger.warning("Книга уже прочитана полностью: %s", self.book.title)
             return
         
         new_pages_read = min(self.book.pages_read + pages_to_add, self.book.pages_total)
-        
-        logger.info(
-            "Сохранение прогресса для '%s': +%d страниц (%d/%d)",
-            self.book.title, pages_to_add, new_pages_read, self.book.pages_total
-        )
+        logger.info("Сохранение прогресса для '%s': +%d страниц", self.book.title, pages_to_add)
         
         try:
             if self.controller.update_book_pages(self.book.id, new_pages_read):
-                self.controller.add_to_today_progress(pages_to_add)
+                # 1. Обновляем статус
+                status_mapping = {0: "planned", 1: "reading", 2: "completed"}
+                selected_index = self.status_combo.currentIndex()
+                new_status = status_mapping[selected_index]
                 
+                self.controller.update_book_status(self.book.id, new_status)
+                self.book.status = new_status # Обновляем локальный объект
+                
+                # 2. Обновляем прогресс
+                self.controller.add_to_today_progress(pages_to_add)
                 self.book.pages_read = new_pages_read
                 self._update_progress_ui()
                 
                 self.progress_saved_signal.emit(pages_to_add)
-                logger.info("Прогресс успешно сохранён для '%s'", self.book.title)
+                self.back_signal.emit() # Возвращаемся в библиотеку
+                logger.info("Прогресс и статус успешно сохранены для '%s'", self.book.title)
             else:
                 logger.error("Не удалось сохранить прогресс в БД для '%s'", self.book.title)
-                
         except Exception as e:
             logger.error("Ошибка при сохранении прогресса для '%s': %s", self.book.title, e)
 
     def _update_progress_ui(self) -> None:
-        """Обновляет отображение прогресса."""
         self.progress_bar.setValue(self.book.pages_read)
-        self.progress_info.setText(
-            f"Прочитано: {self.book.pages_read} / {self.book.pages_total} страниц"
-        )
-        
-        # Если книга прочитана полностью - блокируем ввод
-        pages_left = self.book.pages_total - self.book.pages_read
-        if pages_left <= 0:
+        self.progress_info.setText(f"Прочитано: {self.book.pages_read} / {self.book.pages_total} страниц")
+        if self.book.pages_total - self.book.pages_read <= 0:
             self.pages_input.setEnabled(False)
-            logger.info("Книга '%s' прочитана полностью!", self.book.title)

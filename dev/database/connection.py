@@ -110,6 +110,7 @@ def create_tables() -> None:
                     author TEXT,
                     pages_total INTEGER NOT NULL,
                     pages_read INTEGER DEFAULT 0,
+                    status TEXT DEFAULT 'planned',
                     review TEXT DEFAULT '',
                     cover_path TEXT DEFAULT ''
                 )
@@ -139,6 +140,16 @@ def create_tables() -> None:
             logger.debug("Таблица 'daily_progress' создана/проверена")
             
             logger.info("Все таблицы успешно созданы/проверены")
+
+            # Миграция добавление status 
+            try:
+                cursor.execute("ALTER TABLE books ADD COLUMN status TEXT DEFAULT 'planned'")
+                conn.commit()
+                logger.info("Добавлено поле status в таблицу books")
+            except sqlite3.OperationalError as e:
+                if "duplicate column name" not in str(e):
+                    raise
+                logger.debug("Поле status уже существует")
             
     except sqlite3.Error as e:
         logger.error("Ошибка при создании таблиц: %s", e)
@@ -146,6 +157,7 @@ def create_tables() -> None:
     except Exception as e:
         logger.error("Неожиданная ошибка при создании таблиц: %s", e)
         raise
+
 
 
 def get_db_info() -> dict:
