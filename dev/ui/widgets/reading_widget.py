@@ -1,6 +1,6 @@
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, 
-    QSpinBox, QPushButton, QFrame, QProgressBar, QComboBox
+    QSpinBox, QPushButton, QFrame, QProgressBar, QComboBox, QScrollArea
 )
 from PyQt6.QtCore import Qt, pyqtSignal, QRectF
 from PyQt6.QtGui import QPixmap, QPainter, QPainterPath
@@ -35,7 +35,7 @@ SPINBOX_WIDTH = 180
 SPINBOX_HEIGHT = 45
 BUTTON_HEIGHT = 45
 BUTTON_SPACING = 15
-DEFAULT_PAGES_TO_ADD = 0
+DEFAULT_PAGES_TO_ADD = 0  # <-- ТЕПЕРЬ ПО УМОЛЧАНИЮ 0
 
 STATUS_SECTION_SPACING = 15
 STATUS_LABEL_FONT_SIZE = 15
@@ -44,6 +44,7 @@ COMBOBOX_WIDTH = 200
 
 MIN_WINDOW_WIDTH = 600
 MIN_WINDOW_HEIGHT = 650
+
 
 class ReadingWidget(QWidget):
     """Виджет для отметки прочитанных страниц книги."""
@@ -62,7 +63,7 @@ class ReadingWidget(QWidget):
             self.setup_ui()
             logger.debug("ReadingWidget успешно инициализирован для: %s", book.title)
         except Exception as e:
-            logger.critical("Критичиская ошибка в ReadingWidget: %s", e, exc_info=True)
+            logger.critical("Критическая ошибка в ReadingWidget: %s", e, exc_info=True)
             raise
 
     def setup_ui(self) -> None:
@@ -71,8 +72,17 @@ class ReadingWidget(QWidget):
         layout.setSpacing(PAGE_SPACING)
 
         layout.addLayout(self._create_header())
-        layout.addWidget(self._create_form())
-        layout.addStretch()
+        
+        # === ИСПРАВЛЕНИЕ 1: Оборачиваем форму в QScrollArea ===
+        scroll_area = QScrollArea()
+        scroll_area.setWidgetResizable(True)
+        scroll_area.setFrameShape(QFrame.Shape.NoFrame) # Убираем рамку, чтобы выглядело бесшовно
+        scroll_area.setStyleSheet("QScrollArea { background-color: transparent; border: none; }")
+        
+        form = self._create_form()
+        scroll_area.setWidget(form)
+        
+        layout.addWidget(scroll_area)
 
     def _create_header(self) -> QHBoxLayout:
         header_layout = QHBoxLayout()
@@ -104,7 +114,7 @@ class ReadingWidget(QWidget):
 
         # Обложка с фиксированным контейнером
         cover_container = QWidget()
-        cover_container.setFixedSize(COVER_WIDTH, COVER_HEIGHT + 40)  # +40 для текста под обложкой
+        cover_container.setFixedSize(COVER_WIDTH, COVER_HEIGHT + 40)
         cover_layout = QVBoxLayout(cover_container)
         cover_layout.setContentsMargins(0, 0, 0, 0)
         cover_layout.setSpacing(5)
@@ -114,20 +124,16 @@ class ReadingWidget(QWidget):
         
         form_layout.addWidget(cover_container, alignment=Qt.AlignmentFlag.AlignCenter)
         
-        # Название и автор
         form_layout.addWidget(self._create_title_label())
         form_layout.addWidget(self._create_author_label())
-        
-        # Остальные секции
         form_layout.addWidget(self._create_progress_section())
         form_layout.addWidget(self._create_input_section())
         form_layout.addWidget(self._create_status_section())
-        
         form_layout.addLayout(self._create_buttons_section())
+        
         return form_container
 
     def _create_cover_label(self) -> QLabel:
-        """Создаёт label с обложкой книги."""
         cover_label = QLabel()
         cover_label.setFixedSize(COVER_WIDTH, COVER_HEIGHT)
         cover_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -208,67 +214,105 @@ class ReadingWidget(QWidget):
         return progress_frame
     
     def _create_input_section(self) -> QFrame:
-        """Создаёт компактную секцию с вводом страниц (в одну строку)."""
+        """Создаёт секцию с вводом страниц и стрелочками."""
         input_frame = QFrame()
         input_frame.setStyleSheet("background-color: transparent;")
         
-        # Используем QHBoxLayout как в статусе
         input_layout = QHBoxLayout(input_frame)
         input_layout.setContentsMargins(0, 10, 0, 10)
-        input_layout.setSpacing(15)
+        input_layout.setSpacing(10)
         
         input_label = QLabel("Сколько страниц прочитал сейчас?")
-        input_label.setStyleSheet("""
-            font-size: 15px; 
-            color: #AAAAAA; 
-            font-weight: bold;
-            background-color: transparent;
-        """)
+        input_label.setStyleSheet("font-size: 15px; color: #AAAAAA; font-weight: bold; background-color: transparent;")
         
+        # Кнопка минус
+        btn_minus = QPushButton("−")
+        btn_minus.setFixedSize(35, 40)
+        btn_minus.setStyleSheet("""
+            QPushButton { 
+                background-color: #2A2A2A; 
+                border: 2px solid #3A3A3A; 
+                border-radius: 8px; 
+                font-size: 20px; 
+                color: #4A9EFF;
+                padding: 0;
+            }
+            QPushButton:hover { 
+                border: 2px solid #4A9EFF; 
+                background-color: #2F2F2F;
+            }
+            QPushButton:pressed { 
+                background-color: #4A9EFF; 
+                color: #FFFFFF;
+            }
+        """)
+        btn_minus.clicked.connect(lambda: self.pages_input.setValue(max(0, self.pages_input.value() - 1)))
+        
+        # Само поле ввода
         self.pages_input = self._create_spinbox()
+        self.pages_input.setFixedWidth(120)  # Уменьшили ширину
+        
+        # Кнопка плюс
+        btn_plus = QPushButton("+")
+        btn_plus.setFixedSize(35, 40)
+        btn_plus.setStyleSheet("""
+            QPushButton { 
+                background-color: #2A2A2A; 
+                border: 2px solid #3A3A3A; 
+                border-radius: 8px; 
+                font-size: 20px; 
+                color: #4A9EFF;
+                padding: 0;
+            }
+            QPushButton:hover { 
+                border: 2px solid #4A9EFF; 
+                background-color: #2F2F2F;
+            }
+            QPushButton:pressed { 
+                background-color: #4A9EFF; 
+                color: #FFFFFF;
+            }
+        """)
+        btn_plus.clicked.connect(lambda: self.pages_input.setValue(min(self.pages_input.maximum(), self.pages_input.value() + 1)))
         
         input_layout.addWidget(input_label)
+        input_layout.addWidget(btn_minus)
         input_layout.addWidget(self.pages_input)
+        input_layout.addWidget(btn_plus)
         input_layout.addStretch()
         
         return input_frame
 
     def _create_status_section(self) -> QFrame:
-        """Создаёт компактную секцию со статусом (в одну строку)."""
+        """Создаёт секцию со статусом."""
         status_frame = QFrame()
         status_frame.setStyleSheet("background-color: transparent;")
         
-        # Используем QHBoxLayout для компактности
         status_layout = QHBoxLayout(status_frame)
-        status_layout.setContentsMargins(0, 10, 0, 10)  # Уменьшаем отступы
-        status_layout.setSpacing(15)
+        status_layout.setContentsMargins(0, 10, 0, 10)
+        status_layout.setSpacing(10)
         
         status_label = QLabel("Статус:")
-        status_label.setStyleSheet("""
-            font-size: 15px; 
-            color: #AAAAAA; 
-            font-weight: bold;
-            background-color: transparent;
-        """)
+        status_label.setStyleSheet("font-size: 15px; color: #AAAAAA; font-weight: bold; background-color: transparent;")
+        status_label.setFixedWidth(180)  # Фиксируем ширину label чтобы выровнять
         
         self.status_combo = self._create_status_combobox()
         
         status_layout.addWidget(status_label)
         status_layout.addWidget(self.status_combo)
-        status_layout.addStretch()  # Чтобы всё было слева
+        status_layout.addStretch()
         
         return status_frame
 
     def _create_status_combobox(self) -> QComboBox:
-        """Создаёт выпадающий список для выбора статуса."""
         combo = QComboBox()
         combo.addItems([
             BookStatus.get_display_name("planned"),
             BookStatus.get_display_name("reading"),
             BookStatus.get_display_name("completed")
         ])
-        combo.setFixedWidth(180)  # Уменьшили с 200
-        combo.setFixedHeight(40)  # Уменьшили с 45
+        combo.setFixedWidth(180)  # Одинаковая ширина с label
+        combo.setFixedHeight(40)
         combo.setStyleSheet("""
             QComboBox { 
                 background-color: #2A2A2A; 
@@ -277,24 +321,23 @@ class ReadingWidget(QWidget):
                 padding: 0 15px; 
                 font-size: 14px; 
                 color: #FFFFFF;
-                text-align: center;
             }
             QComboBox:focus { 
                 border: 2px solid #4A9EFF; 
                 background-color: #2F2F2F; 
             }
-            QComboBox::drop-down { 
-                border: none; 
-                width: 25px; 
-                border-top-right-radius: 6px; 
-                border-bottom-right-radius: 6px; 
+            QComboBox::drop-down {
+                border: none;
+                width: 30px;
+                border-top-right-radius: 6px;
+                border-bottom-right-radius: 6px;
             }
-            QComboBox::down-arrow { 
-                image: none; 
-                border-left: 4px solid transparent; 
-                border-right: 4px solid transparent; 
-                border-top: 6px solid #4A9EFF; 
-                margin-right: 5px; 
+            QComboBox::down-arrow {
+                image: none;
+                border-left: 5px solid transparent;
+                border-right: 5px solid transparent;
+                border-top: 8px solid #4A9EFF;
+                margin-right: 8px;
             }
         """)
         
@@ -306,19 +349,28 @@ class ReadingWidget(QWidget):
 
     def _create_spinbox(self) -> QSpinBox:
         pages_left = self.book.pages_total - self.book.pages_read
-        max_pages = max(1, pages_left)
+        max_pages = max(0, pages_left)
         
         spinbox = QSpinBox()
-        spinbox.setRange(1, max_pages)
-        spinbox.setValue(min(DEFAULT_PAGES_TO_ADD, max_pages))
-        spinbox.setFixedWidth(SPINBOX_WIDTH)
-        spinbox.setFixedHeight(SPINBOX_HEIGHT)
+        spinbox.setRange(0, max_pages)
+        spinbox.setValue(DEFAULT_PAGES_TO_ADD)
+        spinbox.setFixedWidth(120)  # Уменьшили ширину
+        spinbox.setFixedHeight(40)
         spinbox.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        spinbox.setButtonSymbols(QSpinBox.ButtonSymbols.NoButtons)  # Убираем стандартные кнопки
         spinbox.setStyleSheet("""
-            QSpinBox { background-color: #2A2A2A; border: 2px solid #3A3A3A; border-radius: 10px; padding: 0 40px 0 15px; font-size: 16px; color: #FFFFFF; }
-            QSpinBox:focus { border: 2px solid #4A9EFF; background-color: #2F2F2F; }
-            QSpinBox::up-button, QSpinBox::down-button { width: 25px; border: none; background-color: transparent; }
-            QSpinBox::up-arrow, QSpinBox::down-arrow { image: none; background-color: #4A9EFF; border-radius: 2px; width: 8px; height: 8px; }
+            QSpinBox { 
+                background-color: #2A2A2A; 
+                border: 2px solid #3A3A3A; 
+                border-radius: 8px; 
+                padding: 0; 
+                font-size: 16px; 
+                color: #FFFFFF;
+            }
+            QSpinBox:focus { 
+                border: 2px solid #4A9EFF; 
+                background-color: #2F2F2F; 
+            }
         """)
         return spinbox
 
@@ -331,7 +383,7 @@ class ReadingWidget(QWidget):
         btn_cancel.setFixedHeight(BUTTON_HEIGHT)
         btn_cancel.clicked.connect(lambda: self.back_signal.emit())
         
-        btn_save = QPushButton("Сохранить прогресс")
+        btn_save = QPushButton("Сохранить")
         btn_save.setObjectName("PrimaryButton")
         btn_save.setFixedHeight(BUTTON_HEIGHT)
         btn_save.clicked.connect(self.save_progress)
@@ -342,40 +394,39 @@ class ReadingWidget(QWidget):
 
     def save_progress(self) -> None:
         pages_to_add = self.pages_input.value()
-        if pages_to_add <= 0:
-            logger.warning("Попытка добавить 0 или отрицательное количество страниц")
-            return
         
-        pages_left = self.book.pages_total - self.book.pages_read
-        if pages_left <= 0:
-            logger.warning("Книга уже прочитана полностью: %s", self.book.title)
-            return
+        # 1. ВСЕГДА обновляем статус (даже если страниц 0)
+        status_mapping = {0: "planned", 1: "reading", 2: "completed"}
+        selected_index = self.status_combo.currentIndex()
+        new_status = status_mapping[selected_index]
         
-        new_pages_read = min(self.book.pages_read + pages_to_add, self.book.pages_total)
-        logger.info("Сохранение прогресса для '%s': +%d страниц", self.book.title, pages_to_add)
+        self.controller.update_book_status(self.book.id, new_status)
+        self.book.status = new_status
         
-        try:
+        # 2. "УМНОЕ" обновление страниц (только если > 0)
+        if pages_to_add > 0:
+            pages_left = self.book.pages_total - self.book.pages_read
+            if pages_left <= 0:
+                logger.warning("Книга уже прочитана полностью: %s", self.book.title)
+                self.back_signal.emit()
+                return
+            
+            new_pages_read = min(self.book.pages_read + pages_to_add, self.book.pages_total)
+            logger.info("Сохранение прогресса для '%s': +%d страниц", self.book.title, pages_to_add)
+            
             if self.controller.update_book_pages(self.book.id, new_pages_read):
-                # 1. Обновляем статус
-                status_mapping = {0: "planned", 1: "reading", 2: "completed"}
-                selected_index = self.status_combo.currentIndex()
-                new_status = status_mapping[selected_index]
-                
-                self.controller.update_book_status(self.book.id, new_status)
-                self.book.status = new_status # Обновляем локальный объект
-                
-                # 2. Обновляем прогресс
                 self.controller.add_to_today_progress(pages_to_add)
                 self.book.pages_read = new_pages_read
                 self._update_progress_ui()
-                
                 self.progress_saved_signal.emit(pages_to_add)
-                self.back_signal.emit() # Возвращаемся в библиотеку
                 logger.info("Прогресс и статус успешно сохранены для '%s'", self.book.title)
             else:
                 logger.error("Не удалось сохранить прогресс в БД для '%s'", self.book.title)
-        except Exception as e:
-            logger.error("Ошибка при сохранении прогресса для '%s': %s", self.book.title, e)
+        else:
+            logger.info("Статус книги '%s' обновлен на '%s' (без изменения страниц)", self.book.title, new_status)
+        
+        # Возвращаемся в библиотеку в любом случае
+        self.back_signal.emit()
 
     def _update_progress_ui(self) -> None:
         self.progress_bar.setValue(self.book.pages_read)
