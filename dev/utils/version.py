@@ -1,52 +1,50 @@
 import subprocess
-import os
-from typing import Optional
+import sys
+from pathlib import Path
+from utils.logger import get_logger
 
-# Запасная версия, если Git вдруг недоступен
-FALLBACK_VERSION = "0.2.2"
+logger = get_logger(__name__)
 
-def get_git_version() -> Optional[str]:
+def get_version() -> str:
     """
-    Получает версию из Git тегов.
+    Возвращает версию приложения из git tags.
+    В собранном exe возвращает захардкоженную версию.
+    """
+    # Если приложение собрано в exe — не вызываем git
+    if getattr(sys, 'frozen', False):
+        return "0.2.3"  # Актуальная версия
     
-    Returns:
-        Строку версии (например "0.2.0-alpha") или None если не удалось
-    """
     try:
-        # Определяем корневую папку проекта (на 2 уровня выше utils)
-        repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        repo_root = Path(__file__).parent.parent.parent
         
-        # Запрашиваем последний тег у Git
+        # ВАЖНО: creationflags=subprocess.CREATE_NO_WINDOW скрывает консоль
+        startupinfo = subprocess.STARTUPINFO()
+        startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        
         result = subprocess.run(
             ["git", "describe", "--tags", "--always", "--dirty"],
             capture_output=True,
             text=True,
             timeout=5,
-            cwd=repo_root
+            cwd=repo_root,
+            startupinfo=startupinfo,
+            creationflags=subprocess.CREATE_NO_WINDOW
         )
         
         if result.returncode == 0:
             version = result.stdout.strip()
-            # Убираем префикс "v", если он есть (превращаем "v0.2.0-alpha" в "0.2.0-alpha")
-            if version.startswith("v"):
-                version = version[1:]
+            logger.debug("Версия из git: %s", version)
             return version
+        else:
+            logger.warning("Git вернул код %d", result.returncode)
+            return "0.2.3-dev"
             
-    except (subprocess.TimeoutExpired, FileNotFoundError, Exception):
-        # Если Git не установлен или это не репозиторий
-        pass
-    
-    return None
-
-
-def get_version() -> str:
-    """
-    Возвращает текущую версию приложения.
-    Пытается получить из Git, иначе использует запасную.
-    """
-    git_version = get_git_version()
-    return git_version if git_version else FALLBACK_VERSION
-
-
-# Глобальная переменная для удобного импорта
-__version__ = get_version()
+    except FileNotFoundError:
+        logger.warning("Git не найден в системе")
+        return "0.2.3-dev"
+    except subprocess.TimeoutExpired:
+        logger.warning("Превышено время ожидания git")
+        return "0.2.3-dev"
+    except Exception as e:
+        logger.error("Ошибка получения версии: %s", e)
+        return "0.2.3-dev"
